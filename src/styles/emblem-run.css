@@ -1,0 +1,139 @@
+.site-main--emblem {
+  --emblem-rail: clamp(224px, 26vw, 384px);
+  --emblem-gap: clamp(20px, 2.5vw, 40px);
+}
+
+.home-hero-media[data-emblem='true']::after { content: none; }
+
+.emblem-slot {
+  position: relative;
+  min-width: 0;
+  height: clamp(8.5rem, 37vw, 13rem);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.emblem-slot {
+  margin-block: .6rem 1rem;
+  border-radius: .875rem;
+  background: radial-gradient(ellipse at 60% 45%, #eae5f8, #eef2f8 67%, #f5f6f8 94%);
+}
+
+.emblem-slot picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.emblem-slot picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.emblem-run {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  clip-path: inset(var(--art-mask-top, 0px) 0 var(--art-mask-bottom, 0px) 0);
+  visibility: hidden;
+}
+
+.emblem-run[data-active='true'] { visibility: visible; }
+
+.emblem-run-figure {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: var(--art-size, 300px);
+  height: var(--art-size, 300px);
+  transform: translate3d(var(--art-x, 0px), var(--art-y, 0px), 0);
+  opacity: var(--art-opacity, 1);
+}
+
+.emblem-run-figure::before {
+  position: absolute;
+  inset: 14% 5% 11%;
+  content: '';
+  background: radial-gradient(ellipse, rgb(130 107 209 / 16%), transparent 66%);
+}
+
+.emblem-run-figure::after {
+  position: absolute;
+  inset: 88% 18% 7%;
+  z-index: -1;
+  content: '';
+  background: radial-gradient(ellipse, rgb(44 39 104 / 24%), transparent 71%);
+  filter: blur(5px);
+}
+
+.emblem-run-figure :is(picture, img, canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.emblem-run-figure img { transform: rotate(var(--art-tilt, 0deg)); }
+.emblem-run-figure canvas { visibility: hidden; }
+.emblem-run[data-rendered='true'] .emblem-run-figure::before { opacity: 0; }
+.emblem-run[data-rendered='true'] .emblem-run-figure canvas { visibility: visible; }
+.emblem-run[data-rendered='true'] .emblem-run-figure picture,
+.site-main--emblem[data-emblem-mode='rail'] .emblem-slot picture,
+.emblem-slot[data-live='true'] picture { visibility: hidden; }
+
+.site-main--emblem .home-emblem-toggle { z-index: 4; }
+
+.site-main--emblem .home-cockpit {
+  grid-template-columns: minmax(8.375rem, 24%) minmax(0, 1fr);
+}
+
+.site-main--emblem .home-cockpit-sidebar > strong {
+  margin-inline: .15rem;
+  font-size: clamp(.775rem, .92vw, .925rem);
+}
+
+.site-main--emblem .home-cockpit-capabilities {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr));
+}
+
+@container (min-width: 27rem) and (max-width: 35rem) {
+  .site-main--emblem .home-cockpit-capabilities > :last-child { grid-column: 1 / -1; }
+}
+
+@media (min-width: 1024px) {
+  .home-hero-media[data-emblem='true'] { width: 50%; }
+  .site-main--emblem :is(.home-body, #services, #products) {
+    padding-inline-end: calc(var(--site-gutter) + var(--emblem-rail) + var(--emblem-gap));
+  }
+
+  .site-main--emblem :is(#services, #products) { position: relative; }
+  .emblem-slot {
+    position: absolute;
+    inset: 1rem var(--site-gutter) auto auto;
+    width: var(--emblem-rail);
+    height: min(var(--emblem-rail), 45vh);
+    margin: 0;
+    background: transparent;
+  }
+  .site-main--emblem .home-service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) and (max-width: 1360px) {
+  .site-main--emblem .home-flagship { grid-template-columns: minmax(0, 1fr); }
+  .site-main--emblem .home-story { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 1361px) {
+  .site-main--emblem .home-flagship { grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); }
+  .site-main--emblem .home-flagship-copy { padding-inline: clamp(1rem, 1.65vw, 1.65rem); }
+  .site-main--emblem .home-flagship h2 { font-size: clamp(1.75rem, 2.75vw, 2.45rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emblem-run { display: none; }
+  .site-main--emblem[data-emblem-mode] .emblem-slot picture { visibility: visible; }
+}

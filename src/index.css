@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --brand-purple: #6b3ba7;
+    --brand-blue: #3b82f6;
+    --brand-cyan: #0ea5e9;
+  }
+
+  body {
+    margin: 0;
+    background: #f5f6f8;
+    color: #0d1321;
+    font-family: Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.bg-brand-gradient {
+  background: linear-gradient(120deg, #5838c8, #12a9c3);
+}
+
+.text-brand-gradient {
+  color: #5636c5;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eef0f4;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: #acb3c2;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7f899c;
+}
+

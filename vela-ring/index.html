@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="VELA is a white ceramic smart ring concept. Explore the film, the six layers, and the specifications.">
+  <title>VELA Ring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&amp;family=Sora:wght@300;400;500;600&amp;display=swap" media="print" onload="this.media='all'">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0A0A0B;
+      --ink: #F2F2F0;
+      --ink-2: rgba(242,242,240,.66);
+      --ink-3: rgba(242,242,240,.42);
+      --line: rgba(255,255,255,.12);
+      --glass: rgba(22,22,24,.46);
+      --lime: #B9F53C;
+      --f-display: "Michroma","Eurostile","Arial Black",system-ui,sans-serif;
+      --f-body: "Sora","Helvetica Neue",Arial,system-ui,sans-serif;
+      --gut: max(20px,env(safe-area-inset-left,0px));
+      --gut-r: max(20px,env(safe-area-inset-right,0px));
+    }
+
+    * { box-sizing: border-box; }
+    html, body { background: var(--bg); }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; overflow-x: hidden; color: var(--ink);
+      font: 300 15px/1.55 var(--f-body); -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    :focus-visible { outline: 1.5px solid var(--ink); outline-offset: 3px; border-radius: 999px; }
+    p, dl, dd { margin: 0; }
+    svg { display: block; }
+    .display {
+      margin: 0; font-family: var(--f-display); font-weight: 400;
+      text-transform: uppercase; letter-spacing: .01em; line-height: 1.08;
+    }
+    .thin { color: var(--ink-3); }
+    .eyebrow { color: var(--ink-3); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+
+    #stage { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    #stage canvas { display: block; width: 100%; height: 100%; transition: opacity .6s; }
+    #stage::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0,0,0,.55) 100%);
+    }
+    body.dim #stage canvas { opacity: .28; }
+    #clips { position: fixed; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+    #clips video { display: block; width: 1px; height: 1px; }
+    #film { position: relative; z-index: 10; height: 620vh; }
+
+    .nav {
+      position: fixed; z-index: 40; top: env(safe-area-inset-top,0px); right: 0; left: 0;
+      padding: 0 var(--gut-r) 0 var(--gut);
+    }
+    .nav-row { position: relative; display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font: 400 11px var(--f-display); letter-spacing: .18em; }
+    .nav-links { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 44px; white-space: nowrap; }
+    .nav-links a { padding: 10px 0; color: var(--ink-2); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+    .nav-links a:hover { color: var(--ink); }
+    .dot-grid {
+      display: grid; grid-template-columns: repeat(3,3px); grid-auto-rows: 3px; gap: 3px;
+      padding: 8px; color: var(--ink-2);
+    }
+    .dot-grid i { border-radius: 50%; background: currentColor; }
+
+    .social {
+      position: fixed; z-index: 30; top: 50%; right: var(--gut-r); transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 26px;
+    }
+    .social a, .chev {
+      display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line);
+      border-radius: 50%; padding: 0; color: var(--ink-2); background: rgba(10,10,11,.4);
+      transition: border-color .2s, color .2s;
+    }
+    .social a { font-size: 9px; letter-spacing: .08em; }
+    .social a:hover, .chev:hover { color: var(--ink); border-color: var(--ink-3); }
+    .chev { position: fixed; z-index: 30; right: var(--gut-r); bottom: calc(22px + env(safe-area-inset-bottom,0px)); }
+    .chev svg { transition: transform .4s; }
+    .chev.to-top svg { transform: rotate(180deg); }
+
+    .layer {
+      position: fixed; inset: 0; z-index: 10; pointer-events: none;
+      padding: max(96px,calc(76px + env(safe-area-inset-top,0px))) calc(var(--gut-r) + 56px) 48px var(--gut);
+      transition: opacity .5s;
+    }
+    .layer .in { position: relative; height: 100%; }
+    .layer .on:is(a,button), .layer .on :is(a,button) { pointer-events: auto; }
+    body.dim .layer { opacity: 0; }
+    body.dim .layer :is(a,button) { pointer-events: none; }
+    .fx { opacity: var(--o,0); transform: translateY(calc((1 - var(--o,0)) * 28px)); visibility: hidden; }
+    .fx.on { visibility: visible; }
+    body.revealing .fx { transition: opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1); }
+
+    .h-title { position: absolute; top: 8%; left: 0; font-size: clamp(30px,4.6vw,74px); }
+    .h-title span { display: block; }
+    .h-title span:nth-child(2) { padding-left: .62em; }
+    .h-sub {
+      position: absolute; top: calc(8% + clamp(30px,4.6vw,74px) * 3.5); left: .4em;
+      max-width: 30ch; color: var(--ink-2); font-size: 14px;
+    }
+    .h-cta { position: absolute; bottom: 6%; left: .4em; }
+    .actions { display: flex; align-items: center; gap: 10px; }
+    a.buy, a.arrow { display: inline-flex; align-items: center; justify-content: center; height: 46px; border-radius: 999px; }
+    a.buy {
+      padding: 0 26px; background: var(--lime); color: var(--bg);
+      font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; transition: background-color .2s;
+    }
+    a.buy:hover { background: #cff976; }
+    a.arrow {
+      width: 46px; flex: 0 0 46px; border: 1px solid var(--line);
+      background: rgba(10,10,11,.4); transition: border-color .2s;
+    }
+    a.arrow:hover { border-color: var(--ink-2); }
+    .play {
+      position: absolute; top: 47%; left: 49%; display: grid; place-items: center;
+      width: 62px; height: 62px; padding: 0; border-radius: 50%; border: 1px solid var(--line);
+      background: rgba(20,20,22,.5); backdrop-filter: blur(14px);
+    }
+    .play:hover { border-color: var(--ink-3); }
+    .play svg { margin-left: 3px; }
+
+    .card {
+      position: absolute; width: 200px; padding: 14px 16px 12px; border-radius: 18px;
+      background: var(--glass); backdrop-filter: blur(20px) saturate(1.3); border: 1px solid var(--line);
+    }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card-label { color: var(--ink-2); text-transform: uppercase; font-size: 9px; letter-spacing: .14em; }
+    .card-chip { display: grid; width: 22px; height: 22px; place-items: center; border-radius: 50%; border: 1px solid var(--line); color: var(--ink-2); }
+    .c-pulse { right: 2%; top: 6%; }
+    .pulse-value { display: flex; align-items: flex-start; gap: 6px; margin: 3px 0 1px; font: 400 30px/1.2 var(--f-display); font-variant-numeric: tabular-nums; }
+    .pulse-value small { margin-top: 4px; color: var(--ink-3); font: 300 9px/1.2 var(--f-body); letter-spacing: .12em; }
+    .pulse-chart { width: 100%; height: 56px; }
+    .c-rec { right: 16%; bottom: 4%; width: 178px; }
+    .recovery-gauge { position: relative; height: 84px; margin-top: 4px; }
+    .recovery-gauge svg { width: 100%; height: 100%; }
+    .recovery-value { position: absolute; inset: auto 0 0; text-align: center; font: 400 24px/1.1 var(--f-display); }
+    .recovery-value small { margin-left: 3px; color: var(--ink-2); font: 300 10px var(--f-body); }
+
+    .m-title, .m-copy, .stats, .x-title, .x-info { position: absolute; }
+    .m-title { top: 10%; left: 0; font-size: clamp(26px,3.3vw,50px); }
+    .m-copy { top: calc(10% + clamp(26px,3.3vw,50px) * 2.5 + 18px); left: .3em; max-width: 28ch; color: var(--ink-2); }
+    .stats { right: 0; bottom: 8%; display: grid; gap: 22px; text-align: right; }
+    .stats > div { display: flex; flex-direction: column-reverse; }
+    .stats .measurement { justify-content: flex-end; }
+    .stat-label { color: var(--ink-3); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; margin-top: 6px; }
+    .measurement {
+      display: inline-flex; align-items: baseline; gap: .32em; font: 400 clamp(26px,2.6vw,38px)/1.2 var(--f-display);
+      white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    .measurement small { color: var(--ink-2); font: 300 10px var(--f-body); letter-spacing: .11em; text-transform: uppercase; }
+    .x-title { top: 2%; left: 0; font-size: clamp(24px,3vw,46px); }
+    .x-info { right: 11%; bottom: 2%; display: flex; align-items: center; gap: 24px; max-width: 480px; }
+    .x-info h3 { margin: 0 0 10px; font-size: 15px; font-weight: 500; }
+    .x-info p { color: var(--ink-2); font-size: 12.5px; max-width: 40ch; }
+    .dial { position: relative; width: 132px; height: 132px; flex: 0 0 132px; }
+    .dial canvas { display: block; width: 100%; height: 100%; }
+    .dial-thumb {
+      position: absolute; inset: 26px; border: 1px solid var(--line);
+      border-radius: 50%; background: #141416; overflow: hidden;
+    }
+    .dial-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; transform: scale(1.9); }
+
+    .after { position: relative; z-index: 12; }
+    .panel { padding: 120px calc(var(--gut-r) + 56px) 40px var(--gut); }
+    .wrap { max-width: 1180px; margin-inline: auto; }
+    #specs h2 { font-size: clamp(26px,3.4vw,48px); max-width: 20ch; margin: 16px 0 48px; }
+    .spec-grid, .material-grid { display: grid; gap: 12px; }
+    .spec-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+    .spec-cell {
+      min-width: 0; padding: 26px 22px; border-radius: 20px; border: 1px solid var(--line);
+      background: var(--glass); backdrop-filter: blur(22px);
+    }
+    .spec-cell .measurement { font-size: clamp(28px,3vw,44px); }
+    .spec-cell .measurement small { font-size: 11px; }
+    .spec-cell p { color: var(--ink-2); font-size: 13px; margin-top: 12px; }
+    .material-grid { grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 12px; }
+    .material {
+      min-width: 0; padding: 18px 20px; border: 1px solid var(--line);
+      border-radius: 16px; background: rgba(10,10,11,.35);
+    }
+    .material dt { color: var(--ink-3); font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 5px; }
+    .material dd { font-weight: 500; }
+    .final { padding: 140px var(--gut-r) 120px var(--gut); text-align: center; }
+    .final h2 { font-size: clamp(30px,5vw,72px); max-width: 14ch; margin: 16px auto 18px; }
+    .final .buy-copy { color: var(--ink-2); max-width: 40ch; margin: 0 auto 34px; }
+    .final .actions { justify-content: center; }
+    .order-note { margin: 18px auto 0; max-width: 38ch; color: var(--ink-2); font-size: 13px; }
+    .order-note:empty { margin-top: 0; }
+    footer {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px;
+      padding: 26px calc(var(--gut-r) + 56px) 34px var(--gut); border-top: 1px solid var(--line);
+      font-size: 11px; color: var(--ink-3); background: rgba(10,10,11,.6);
+    }
+    .loader {
+      position: fixed; z-index: 35; bottom: calc(26px + env(safe-area-inset-bottom,0px)); left: 50%;
+      transform: translateX(-50%); color: var(--ink-3); pointer-events: none; white-space: nowrap;
+      font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; transition: opacity .6s;
+    }
+    .loader.done { opacity: 0; }
+
+    @media (max-width: 980px) {
+      .nav-links, .c-rec { display: none; }
+      .stats { gap: 14px; }
+    }
+    @media (max-width: 640px) {
+      .social { display: none; }
+      .layer { padding: max(84px,calc(68px + env(safe-area-inset-top,0px))) var(--gut-r) max(28px,env(safe-area-inset-bottom,0px)) var(--gut); }
+      .panel { padding: 96px var(--gut-r) 32px var(--gut); }
+      footer { padding: 24px var(--gut-r) 30px var(--gut); }
+      .h-title { top: 2%; }
+      .h-sub { top: calc(2% + clamp(30px,4.6vw,74px) * 3.5); font-size: 13px; }
+      .play { top: 50%; left: calc(50% - 31px); }
+      .c-pulse { right: 0; top: auto; bottom: 14%; width: 170px; }
+      .h-cta { bottom: 2%; }
+      .m-title { top: 2%; }
+      .m-copy { top: calc(2% + clamp(26px,3.3vw,50px) * 2.5 + 14px); font-size: 13px; }
+      .stats { left: 0; right: 0; bottom: 2%; grid-template-columns: repeat(3,minmax(0,1fr)); text-align: left; gap: 8px; }
+      .stats .measurement { justify-content: flex-start; }
+      .x-title { top: 2%; }
+      .x-info { left: 0; right: auto; bottom: 2%; gap: 16px; }
+      .dial { width: 96px; height: 96px; flex-basis: 96px; }
+      .dial-thumb { inset: 18px; }
+      .x-info p { font-size: 12px; }
+      .spec-grid, .material-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .spec-cell { padding-inline: clamp(11px,4vw,22px); }
+      .material { padding-inline: clamp(11px,4vw,20px); }
+    }
+    @media (max-width: 640px) and (max-height: 640px) {
+      .pulse-chart { height: 38px; }
+      .play { top: 44%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      #stage canvas, .layer, .fx, body.revealing .fx, .chev svg, .loader { transition: none; }
+    }
+  </style>
+  <noscript>
+    <style>
+      #film, .chev, .loader, #replay { display: none; }
+      .hero-layer { position: relative; min-height: 100vh; height: 100vh; }
+      .hero-layer .fx { --o: 1; visibility: visible; }
+      .hero-layer .fx a { pointer-events: auto; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <div id="stage" aria-hidden="true"><canvas id="cv"></canvas></div>
+  <div id="clips" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="nav-row">
+      <a class="brand" href="#top" aria-label="VELA home">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="10" cy="10" r="7.5"></circle>
+          <path d="M10 2.5a7.5 7.5 0 0 1 0 15Z" fill="currentColor" stroke="none"></path>
+        </svg>
+        VELA
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#top" data-stop="0">About</a>
+        <a href="#film" data-stop=".43">Design</a>
+        <a href="#film" data-stop=".93">Inside</a>
+        <a href="#specs">Specs</a>
+        <a href="#buy">Contact</a>
+      </nav>
+      <span class="dot-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+  </header>
+
+  <nav class="social" aria-label="Social links">
+    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)">IG</a>
+    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">IN</a>
+    <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube (opens in a new tab)">YT</a>
+  </nav>
+
+  <button class="chev" type="button" aria-label="Go to the next film chapter">
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4.5 6 8.5l4-4"></path></svg>
+  </button>
+
+  <main id="top">
+    <section id="film" aria-hidden="true"></section>
+
+    <section class="layer hero-layer" aria-label="Introduction">
+      <div class="in">
+        <h1 class="display h-title fx" data-in="-1" data-out=".07" aria-label="Forged by a band of light"><span>Forged</span><span>by a band</span><span>of light</span></h1>
+        <p class="h-sub fx" data-in="-1" data-out=".07">A white ceramic smart ring that reads your heart rate, oxygen and recovery from the inside of your finger.</p>
+        <div class="h-cta actions fx" data-in="-1" data-out=".07">
+          <a class="buy" href="#buy">Buy now</a>
+          <a class="arrow" href="#specs" aria-label="See specs"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5"></path></svg></a>
+        </div>
+        <button class="play fx" id="replay" type="button" data-in="-1" data-out=".05" aria-label="Replay the ring film"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.8v12.4L13.6 8z"></path></svg></button>
+        <aside class="card c-pulse fx" data-in="-1" data-out=".06" aria-label="Pulse check">
+          <div class="card-head">
+            <span class="card-label">Pulse check</span>
+            <span class="card-chip" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><path d="M2.5 7.5l5-5M3.5 2.5h4v4"></path></svg></span>
+          </div>
+          <p class="pulse-value"><span id="bpm">72</span><small>BPM</small></p>
+          <svg class="pulse-chart" viewBox="0 0 168 56" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="pulse-fill" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#B9F53C" stop-opacity=".35"></stop><stop offset="1" stop-color="#B9F53C" stop-opacity="0"></stop></linearGradient></defs>
+            <path id="pulse-area" fill="url(#pulse-fill)"></path>
+            <path id="pulse-line" fill="none" stroke="#B9F53C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"></path>
+            <circle id="pulse-point" r="3" fill="#F2F2F0"></circle>
+          </svg>
+        </aside>
+        <aside class="card c-rec fx" data-in="-1" data-out=".06" aria-label="Recovery">
+          <div class="card-head">
+            <span class="card-label">Recovery</span>
+            <span class="card-chip" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><path d="M2.5 7.5l5-5M3.5 2.5h4v4"></path></svg></span>
+          </div>
+          <div class="recovery-gauge">
+            <svg viewBox="0 0 150 84" fill="none" stroke-width="8" stroke-linecap="round" aria-hidden="true">
+              <path d="M15 78a60 60 0 0 1 120 0" stroke="rgba(255,255,255,.1)"></path>
+              <path d="M15 78a60 60 0 0 1 120 0" stroke="#B9F53C" pathLength="100" stroke-dasharray="86 100"></path>
+            </svg>
+            <p class="recovery-value">86<small>%</small></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="layer" aria-label="Design">
+      <div class="in">
+        <h2 class="display m-title fx" data-in=".30" data-out=".53">Zirconia<br><span class="thin">ceramic shell</span></h2>
+        <p class="m-copy fx" data-in=".34" data-out=".53">Polished to a mirror finish and fired for strength. Light enough to sleep in, hard enough to train in.</p>
+        <dl class="stats" aria-label="Ring highlights">
+          <div class="fx" data-in=".36" data-out=".53"><dt class="stat-label">Weight</dt><dd class="measurement">3.4 <small>G</small></dd></div>
+          <div class="fx" data-in=".39" data-out=".53"><dt class="stat-label">Battery</dt><dd class="measurement">7 <small>Days</small></dd></div>
+          <div class="fx" data-in=".42" data-out=".53"><dt class="stat-label">Water resistant</dt><dd class="measurement">100 <small>M</small></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="layer" aria-label="Inside VELA">
+      <div class="in">
+        <h2 class="display x-title fx" data-in=".86" data-out="2">Train hard <span class="thin">track</span><br>every <span class="thin">move</span></h2>
+        <div class="x-info fx" data-in=".89" data-out="2">
+          <div class="dial" aria-hidden="true">
+            <canvas id="ticks" width="264" height="264"></canvas>
+            <div class="dial-thumb"><img src="https://thinkingods.com/demos/vela-ring/assets/ring-hero.webp" alt="" width="1920" height="1080" decoding="async"></div>
+          </div>
+          <div>
+            <h3>Six layers, one ring</h3>
+            <p>A ceramic shell over a titanium core, a flex circuit and curved battery, the optical sensor array and a clear inner window that sits against your skin.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="after">
+    <section class="panel" id="specs" aria-labelledby="specs-title">
+      <div class="wrap">
+        <p class="eyebrow">Specifications</p>
+        <h2 class="display" id="specs-title">Small enough <span class="thin">to forget</span></h2>
+        <div class="spec-grid">
+          <div class="spec-cell"><div class="measurement">7 <small>Days</small></div><p>Battery with continuous heart-rate tracking.</p></div>
+          <div class="spec-cell"><div class="measurement">3.4 <small>G</small></div><p>Weight, in sizes 6 to 13.</p></div>
+          <div class="spec-cell"><div class="measurement">100 <small>M</small></div><p>Water resistant for swims and showers.</p></div>
+          <div class="spec-cell"><div class="measurement">250 <small>Hz</small></div><p>Optical sampling during workouts.</p></div>
+        </div>
+        <dl class="material-grid" aria-label="The six layers">
+          <div class="material"><dt>Layer 1 · outer</dt><dd>Zirconia ceramic shell</dd></div>
+          <div class="material"><dt>Layer 2</dt><dd>Titanium core ring</dd></div>
+          <div class="material"><dt>Layer 3</dt><dd>Flex circuit and MCU</dd></div>
+          <div class="material"><dt>Layer 4</dt><dd>Curved 7-day battery</dd></div>
+          <div class="material"><dt>Layer 5</dt><dd>Optical sensor array</dd></div>
+          <div class="material"><dt>Layer 6 · inner</dt><dd>Clear epoxy window</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="final" id="buy" aria-labelledby="buy-title">
+      <p class="eyebrow">Pre-order · ships in 4 weeks</p>
+      <h2 class="display" id="buy-title">Wear the light</h2>
+      <p class="buy-copy">Free sizing kit with every order. From ₹24,900.</p>
+      <div class="actions">
+        <a class="buy" href="#buy" id="concept-buy">Buy now</a>
+        <a class="arrow" href="#specs" aria-label="See specs"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5"></path></svg></a>
+      </div>
+      <p class="order-note" id="order-note" role="status"></p>
+    </section>
+    <footer><span>VELA Ring · concept by Thinking Gods</span><span>Visuals generated in Google Flow</span></footer>
+  </div>
+
+  <div class="loader" id="loader" role="status">Loading film</div>
+
+  <script id="film-model">
+    const filmModel = (() => {
+      const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
+      const lerp = (a, b, t) => a + (b - a) * t;
+
+      function state(progress) {
+        const p = clamp(progress);
+        if (p < .30) {
+          const t = clamp((p - .08) / .22);
+          return { clip: 'turn', fraction: t, fx: lerp(.66,.50,t), z: lerp(1.70,1.55,t), lz: 1, lx: 0, ly: 0 };
+        }
+        if (p < .56) {
+          return { clip: 'turn', fraction: 1, fx: .50, z: 1.55, lz: 1, lx: 0, ly: 0 };
+        }
+        const t = clamp((p - .56) / .30);
+        return { clip: 'explode', fraction: t, fx: .50, z: lerp(1.55,1.02,t), lz: lerp(1,.84,t), lx: lerp(0,.02,t), ly: lerp(0,.05,t) };
+      }
+
+      function frame(w, h, videoWidth, videoHeight, shot) {
+        const landscape = h <= w * 1.05;
+        const scale = landscape
+          ? Math.max(w / videoWidth, h / videoHeight) * shot.lz
+          : w / videoWidth * shot.z;
+        const width = videoWidth * scale;
+        const height = videoHeight * scale;
+        const x = landscape
+          ? (w - width) / 2 - shot.lx * w
+          : clamp(w / 2 - shot.fx * width, Math.min(w - width, 0), 0);
+        const y = (h - height) / 2 + (landscape ? shot.ly * h : 0);
+        return { x, y, width, height };
+      }
+
+      function opacity(p, start, end) {
+        return p > end ? clamp(1 - (p - end) / .04) : clamp((p - start) / .05);
+      }
+      return { clamp, state, frame, opacity };
+    })();
+  </script>
+  <script>
+    (() => {
+      'use strict';
+
+      const SOURCE = {
+        intro: 'https://thinkingods.com/demos/vela-ring/assets/ring-intro.mp4',
+        turn: 'https://thinkingods.com/demos/vela-ring/assets/ring-turn.mp4',
+        explode: 'https://thinkingods.com/demos/vela-ring/assets/ring-explode.mp4'
+      };
+      const BG = '#0A0A0B';
+      const stops = [0, .43, .93];
+      const settle = 1.85;
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const canvas = document.getElementById('cv');
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const clipsNode = document.getElementById('clips');
+      const film = document.getElementById('film');
+      const sections = document.querySelector('.after');
+      const specs = document.getElementById('specs');
+      const loader = document.getElementById('loader');
+      const replay = document.getElementById('replay');
+      const chev = document.querySelector('.chev');
+      const layers = [...document.querySelectorAll('.layer')];
+      const animated = [...document.querySelectorAll('.fx')].map(node => ({
+        node, start: Number(node.dataset.in), end: Number(node.dataset.out),
+        heroIndex: -1, value: -1
+      }));
+      const heroElements = animated.filter(entry => entry.start === -1);
+      heroElements.forEach((entry, index) => { entry.heroIndex = index; });
+      const pulseCard = document.querySelector('.c-pulse');
+      const bpm = document.getElementById('bpm');
+      const pulseArea = document.getElementById('pulse-area');
+      const pulseLine = document.getElementById('pulse-line');
+      const pulsePoint = document.getElementById('pulse-point');
+      const chapters = Object.create(null);
+      const ready = new Set();
+      const failed = new Set();
+      let frameRequest = 0;
+      let introState = 'waiting';
+      let introAttempt = 0;
+      let holdIntroPose = false;
+      let heroStarted = false;
+      let visibleHeroCount = 0;
+      let revealTicket = 0;
+      let loadTicket = 0;
+      let activeKey = 'intro';
+      let lastDraw = '';
+      let dimmed = false;
+      let returning = false;
+      let pulseT = 0;
+      let pulseAt = 0;
+
+      function schedule() {
+        if (!frameRequest) frameRequest = requestAnimationFrame(update);
+      }
+
+      function track() {
+        return Math.max(1, film.offsetHeight - window.innerHeight);
+      }
+
+      function fitCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
+        const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+        if (canvas.width === w && canvas.height === h) return;
+        canvas.width = w;
+        canvas.height = h;
+        lastDraw = '';
+        if (ctx) {
+          ctx.fillStyle = BG;
+          ctx.fillRect(0, 0, w, h);
+        }
+      }
+
+      function blend(x, y, width, height, horizontal, startAtEdge) {
+        const fade = ctx.createLinearGradient(x, y, x + (horizontal ? width : 0), y + (horizontal ? 0 : height));
+        fade.addColorStop(startAtEdge ? 0 : 1, BG);
+        fade.addColorStop(startAtEdge ? 1 : 0, 'rgba(10,10,11,0)');
+        ctx.fillStyle = fade;
+        ctx.fillRect(x, y, width, height);
+      }
+
+      function draw(key, video, shot) {
+        if (!ctx || video.readyState < 2 || video.seeking || !video.videoWidth || !video.videoHeight) return;
+        const width = canvas.width;
+        const height = canvas.height;
+        const rect = filmModel.frame(width, height, video.videoWidth, video.videoHeight, shot);
+        const id = [key, video.currentTime, rect.x, rect.y, rect.width, rect.height].join('/');
+        if (id === lastDraw) return;
+        ctx.fillStyle = BG;
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(video, rect.x, rect.y, rect.width, rect.height);
+        const fy = rect.height * .18;
+        const fx = rect.width * .08;
+        const bottom = rect.y + rect.height;
+        const right = rect.x + rect.width;
+        if (rect.y > 0) blend(rect.x, rect.y, rect.width, fy, false, true);
+        if (bottom < height) blend(rect.x, bottom - fy, rect.width, fy, false, false);
+        if (rect.x > 0) blend(rect.x, rect.y, fx, rect.height, true, true);
+        if (right < width) blend(right - fx, rect.y, fx, rect.height, true, false);
+        lastDraw = id;
+      }
+
+      function seek(key, fraction, shot) {
+        activeKey = key;
+        const video = chapters[key];
+        if (!Number.isFinite(video.duration) || video.error) return;
+        const target = filmModel.clamp(fraction * video.duration, 0, Math.max(0, video.duration - .04));
+        video._target = target;
+        if (video.seeking) return;
+        const atTarget = Math.abs(video.currentTime - target) < .02;
+        if (atTarget || video._fresh) {
+          draw(key, video, shot);
+          video._fresh = false;
+        }
+        if (!atTarget) video.currentTime = target;
+      }
+
+      // Keep the page usable if the network is slow or a clip cannot load.
+      function loaderDone() {
+        loadTicket++;
+        loader.classList.add('done');
+        loader.setAttribute('aria-hidden', 'true');
+      }
+
+      function loaderUpdate() {
+        loader.textContent = 'Loading film ' + Math.round(100 * ready.size / 3) + '%';
+        if (ready.size + failed.size === 3) loaderDone();
+      }
+
+      function flashStatus(message) {
+        const id = ++loadTicket;
+        loader.textContent = message;
+        loader.classList.remove('done');
+        loader.removeAttribute('aria-hidden');
+        window.setTimeout(() => { if (id === loadTicket) loaderDone(); }, 2400);
+      }
+
+      function showHero(stagger) {
+        const token = ++revealTicket;
+        heroStarted = true;
+        if (!stagger || motion.matches) {
+          visibleHeroCount = heroElements.length;
+          document.body.classList.remove('revealing');
+          schedule();
+          return;
+        }
+        document.body.classList.add('revealing');
+        heroElements.forEach((entry, i) => {
+          window.setTimeout(() => {
+            if (token !== revealTicket) return;
+            visibleHeroCount = i + 1;
+            schedule();
+          }, 70 * i);
+        });
+        window.setTimeout(() => {
+          if (token === revealTicket) document.body.classList.remove('revealing');
+        }, 70 * (heroElements.length - 1) + 900);
+      }
+
+      function finishIntro(keepPose, immediate = false) {
+        ++introAttempt;
+        chapters.intro.pause();
+        introState = 'settled';
+        holdIntroPose = keepPose;
+        if (immediate || !heroStarted) showHero(!immediate);
+        schedule();
+      }
+
+      function playIntro(isReplay = false) {
+        const clip = chapters.intro;
+        if (motion.matches) {
+          finishIntro(true, true);
+          return;
+        }
+        if (!isReplay && window.scrollY > 4) {
+          finishIntro(false, true);
+          return;
+        }
+        if (clip.readyState < 3 || clip.error) {
+          if (isReplay) flashStatus(clip.error ? 'Film unavailable' : 'Film still loading');
+          return;
+        }
+        const attempt = ++introAttempt;
+        ++revealTicket;
+        document.body.classList.remove('revealing');
+        heroStarted = false;
+        visibleHeroCount = 0;
+        introState = 'playing';
+        holdIntroPose = false;
+        activeKey = 'intro';
+        clip._target = null;
+        clip.pause();
+        clip.playbackRate = 1;
+        clip.currentTime = 0;
+        clip.play().catch(() => {
+          if (attempt === introAttempt && introState === 'playing') finishIntro(true, true);
+        });
+        window.setTimeout(() => {
+          if (attempt === introAttempt && introState === 'playing') finishIntro(true, true);
+        }, 7000);
+        schedule();
+      }
+
+      for (const [key, url] of Object.entries(SOURCE)) {
+        const video = document.createElement('video');
+        chapters[key] = video;
+        video.dataset.clip = key;
+        video.muted = true;
+        video.playsInline = true;
+        video.preload = 'auto';
+        video.setAttribute('muted', '');
+        video.setAttribute('playsinline', '');
+        video._target = null;
+        video._fresh = false;
+
+        video.addEventListener('loadedmetadata', schedule);
+        video.addEventListener('loadeddata', () => {
+          if (!failed.has(key)) ready.add(key);
+          loaderUpdate();
+          video._fresh = true;
+          schedule();
+        });
+        video.addEventListener('seeked', () => {
+          video._fresh = true;
+          if (key === activeKey) {
+            schedule();
+          } else if (video._target !== null && Math.abs(video.currentTime - video._target) > .02) {
+            video.currentTime = video._target;
+          }
+        });
+        video.addEventListener('error', () => {
+          ready.delete(key);
+          failed.add(key);
+          loaderUpdate();
+          if (key === 'intro' && introState !== 'settled') finishIntro(false, true);
+          schedule();
+        });
+        if (key === 'intro') {
+          video.addEventListener('canplay', () => { if (introState === 'waiting') playIntro(); });
+          video.addEventListener('ended', () => {
+            if (introState === 'playing') finishIntro(!ready.has('turn'));
+          });
+        }
+        video.src = url;
+        clipsNode.append(video);
+      }
+
+      function updateCopy(p, dim) {
+        if (dim !== dimmed) {
+          dimmed = dim;
+          document.body.classList.toggle('dim', dim);
+          layers.forEach(layer => { layer.inert = dim; });
+        }
+        for (const row of animated) {
+          const amount = row.heroIndex >= visibleHeroCount
+            ? 0
+            : filmModel.opacity(p, row.start, row.end);
+          if (row.value === amount) continue;
+          row.value = amount;
+          row.node.style.setProperty('--o', amount.toFixed(4));
+          row.node.classList.toggle('on', amount > .01);
+        }
+      }
+
+      function writePulse(t) {
+        let d = '';
+        for (let i = 0; i <= 40; i++) {
+          const x = i / 40 * 168;
+          const y = 40 - 22 * i / 40 - 6 * Math.sin(.55 * i + t) - 5 * Math.sin(.21 * i + .6 * t);
+          d += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1);
+          if (i === 30) {
+            pulsePoint.setAttribute('cx', x.toFixed(1));
+            pulsePoint.setAttribute('cy', y.toFixed(1));
+          }
+        }
+        pulseArea.setAttribute('d', d + 'L168,56L0,56Z');
+        pulseLine.setAttribute('d', d);
+      }
+
+      function drawDial() {
+        const dial = document.getElementById('ticks');
+        const brush = dial.getContext('2d');
+        if (!brush) return;
+        const middle = dial.width / 2;
+        const r = middle;
+        brush.lineCap = 'round';
+        for (let i = 0; i < 60; i++) {
+          const theta = i / 60 * Math.PI * 2;
+          const outer = r - 12;
+          const inner = r - (i % 5 === 0 ? 48 : 24);
+          brush.beginPath();
+          brush.moveTo(middle + Math.sin(theta) * outer, middle - Math.cos(theta) * outer);
+          brush.lineTo(middle + Math.sin(theta) * inner, middle - Math.cos(theta) * inner);
+          brush.lineWidth = i % 5 === 0 ? 6 : 4;
+          brush.strokeStyle = i < 38 ? 'rgba(242,242,240,.85)' : 'rgba(242,242,240,.22)';
+          brush.stroke();
+        }
+      }
+
+      function update(time) {
+        frameRequest = 0;
+        fitCanvas();
+        const y = Math.max(0, window.scrollY);
+        const p = filmModel.clamp(y / track());
+        const viewport = window.innerHeight;
+        const afterTop = sections.getBoundingClientRect().top;
+
+        if (introState === 'waiting' && (y > 4 || motion.matches)) finishIntro(y <= 4, true);
+        if (introState === 'playing' && y >= 40) finishIntro(false, true);
+        if (y > 4) holdIntroPose = false;
+        if (introState === 'playing') {
+          draw('intro', chapters.intro, filmModel.state(0));
+          if (chapters.intro.currentTime >= settle && !heroStarted) showHero(true);
+        } else if (introState === 'settled') {
+          const target = filmModel.state(p);
+          if (holdIntroPose && !chapters.intro.error && Number.isFinite(chapters.intro.duration)) {
+            seek('intro', 1, target);
+          } else {
+            seek(target.clip, target.fraction, target);
+          }
+        }
+
+        updateCopy(p, afterTop <= .55 * viewport);
+        const toTop = afterTop <= .20 * viewport;
+        if (returning !== toTop) {
+          returning = toTop;
+          chev.classList.toggle('to-top', toTop);
+          chev.setAttribute('aria-label', toTop ? 'Back to top' : 'Go to the next film chapter');
+        }
+
+        const animatePulse = !motion.matches && !dimmed && pulseCard.classList.contains('on');
+        if (animatePulse) {
+          if (!pulseAt) pulseAt = time;
+          if (time - pulseAt >= 2400) {
+            bpm.textContent = String(70 + Math.floor(Math.random() * 5));
+            pulseAt = time;
+          }
+          pulseT += .02;
+          writePulse(pulseT);
+        } else {
+          pulseAt = 0;
+        }
+        if (!document.hidden && (animatePulse || introState === 'playing')) schedule();
+      }
+
+      const scrollMode = () => motion.matches ? 'auto' : 'smooth';
+      function jumpTo(p) { window.scrollTo({ top: track() * p, behavior: scrollMode() }); }
+
+      document.querySelector('.nav-links').addEventListener('click', event => {
+        const link = event.target.closest('a[data-stop]');
+        if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        jumpTo(Number(link.dataset.stop));
+      });
+      chev.addEventListener('click', () => {
+        if (returning) {
+          jumpTo(0);
+          return;
+        }
+        const p = filmModel.clamp(window.scrollY / track());
+        const next = stops.find(stop => stop > p + .02);
+        if (next === undefined) specs.scrollIntoView({ behavior: scrollMode(), block: 'start' });
+        else jumpTo(next);
+      });
+      replay.addEventListener('click', () => {
+        if (window.scrollY < 40) playIntro(true);
+      });
+      document.getElementById('concept-buy').addEventListener('click', event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        document.getElementById('order-note').textContent = 'VELA is a product concept. No order or payment was placed.';
+      });
+
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule, { passive: true });
+      window.addEventListener('pageshow', schedule);
+      document.addEventListener('visibilitychange', schedule);
+      motion.addEventListener('change', () => {
+        if (motion.matches) {
+          if (introState !== 'settled') finishIntro(window.scrollY <= 4, true);
+          else showHero(false);
+        }
+        schedule();
+      });
+      window.setTimeout(() => {
+        if (introState === 'waiting') finishIntro(false, true);
+      }, 4200);
+      window.setTimeout(loaderDone, 6000);
+
+      drawDial();
+      writePulse(0);
+      if (motion.matches || window.scrollY > 4) finishIntro(window.scrollY <= 4, true);
+      else if (chapters.intro.readyState >= 3) playIntro();
+      schedule();
+    })();
+  </script>
+</body>
+</html>

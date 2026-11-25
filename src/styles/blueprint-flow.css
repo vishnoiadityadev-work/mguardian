@@ -1,0 +1,48 @@
+.blueprint-trace {
+  display: block;
+  width: 100%;
+  height: clamp(0.9rem, 1.6vw, 1.65rem);
+  pointer-events: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.blueprint-trace-guide {
+  stroke: #c6cde0;
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+}
+
+.blueprint-trace-violet { stroke: #5b38d1; }
+.blueprint-trace-teal { stroke: #08778d; }
+
+[data-blueprint-draw] {
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: calc(100 - var(--blueprint-progress, 100));
+}
+
+.home-body > .blueprint-trace,
+#products > .blueprint-trace {
+  margin-block-end: .75rem;
+}
+
+#services > .blueprint-trace {
+  margin-block-start: clamp(.6rem, 1.15vw, 1.1rem);
+}
+
+.site-detail {
+  position: relative;
+}
+
+.blueprint-section-edge {
+  position: absolute;
+  inset: .5rem 0 auto;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-blueprint-draw] {
+    stroke-dashoffset: 0;
+  }
+}

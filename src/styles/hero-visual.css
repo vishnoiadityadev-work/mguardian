@@ -1,0 +1,50 @@
+.site-hero-visual {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.guardian-emblem-preview,
+.guardian-hero-canvas {
+  position: absolute;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.guardian-hero-canvas {
+  inset: 0;
+}
+
+.guardian-emblem-preview {
+  top: 42%;
+  left: 50%;
+  width: clamp(8rem, 18vw, 15rem);
+  transform: translate(-50%, -50%);
+}
+
+.guardian-emblem-preview__mark {
+  aspect-ratio: 1;
+  background: linear-gradient(120deg, var(--brand-purple), var(--brand-blue) 55%, var(--brand-cyan));
+  mask: url('../assets/guardian-emblem.svg') center / contain no-repeat;
+}
+
+.guardian-emblem-preview[data-visible='true'],
+.guardian-hero-canvas[data-visible='true'] {
+  opacity: 1;
+}
+
+@media (width < 640px) {
+  .site-hero-visual { bottom: 1.25rem; }
+
+  .guardian-emblem-preview {
+    width: clamp(4rem, 25vw, 7.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guardian-emblem-preview,
+  .guardian-hero-canvas {
+    transition: none;
+  }
+}
+
