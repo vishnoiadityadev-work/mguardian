@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import desktop from '../assets/guardian-motion/desktop.mp4';
 import mobile from '../assets/guardian-motion/mobile.mp4';
-import { filmVariant, FILM_FRAME_RATE, INTRO_SECONDS, motionPosition } from './filmTimeline.js';
+import { filmVariant, FILM_FRAME_RATE, motionPosition } from './filmTimeline.js';
 
 const sources = { desktop, mobile };
 export const COMPACT_FILM = '(max-width: 639px), (max-width: 1023px) and (orientation: portrait)';
@@ -110,75 +110,113 @@ export function useHeroFilm({ track, masthead, video, seek }) {
     const panel = masthead.current;
     const header = document.querySelector('.site-header');
     let frame = 0;
-    let intro = false;
     let alive = true;
     let shownOnce = medium.dataset.shown === 'true';
     let lastChapter;
     let lastProgress;
+    let isScrolling = false;
+    let scrollStopTimer = 0;
+
     const queue = () => { if (alive && !frame) frame = window.requestAnimationFrame(update); };
+
     function update() {
       frame = 0;
-      const start = wrapper.getBoundingClientRect().top;
+      if (!wrapper || !panel || !medium) return;
+      const rect = wrapper.getBoundingClientRect();
+      const start = rect.top;
       const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
-      const at = motionPosition(headerBottom - start, wrapper.offsetHeight - panel.offsetHeight, medium.duration);
+      const travel = wrapper.offsetHeight - panel.offsetHeight;
+      const at = motionPosition(headerBottom - start, travel, medium.duration);
+
       if (at.chapter !== lastChapter) { lastChapter = at.chapter; setChapter(at.chapter); }
       if (at.progress !== lastProgress) {
         lastProgress = at.progress;
         wrapper.style.setProperty('--film-progress', String(at.progress));
       }
-      if (intro && (at.progress > .012 || medium.currentTime >= INTRO_SECONDS)) {
-        intro = false;
-        medium.pause();
+
+      // If hero has scrolled completely out of view:
+      if (rect.bottom < 0 || rect.top > window.innerHeight) {
+        if (!medium.paused) medium.pause();
+        return;
       }
-      if (intro) {
-        if (!shownOnce && !medium.seeking && medium.currentTime > 0) { shownOnce = true; setShown(true); }
-        queue();
-      } else if (!medium.seeking) {
-        if (Math.abs(medium.currentTime - at.time) > halfFrame) {
+
+      // When the user is scrolling down through the track:
+      if (isScrolling && at.progress > 0.015 && travel > 0) {
+        if (!medium.paused) medium.pause();
+        if (!medium.seeking && Math.abs(medium.currentTime - at.time) > halfFrame) {
           seek(at.time);
-        } else if (!shownOnce) {
+        }
+        if (!shownOnce) {
           shownOnce = true;
           setShown(true);
         }
+      } else if (at.progress <= 0.015 || !isScrolling) {
+        // Animation animates itself automatically (no need to wait for scroll)
+        if (!shownOnce && medium.currentTime > 0) {
+          shownOnce = true;
+          setShown(true);
+        }
+        if (medium.ended || (medium.duration > 0 && medium.currentTime >= medium.duration - 0.2)) {
+          seek(0);
+          medium.play().catch(() => {});
+        } else if (medium.paused && !medium.seeking) {
+          medium.play().catch(() => {});
+        }
+        queue();
       }
-      // During an in-flight seek, the seeked listener queues a fresh read of
-      // scroll position. Rapid reverse scrolling cannot leave a stale frame.
     }
+
+    const onScroll = () => {
+      isScrolling = true;
+      window.clearTimeout(scrollStopTimer);
+      scrollStopTimer = window.setTimeout(() => {
+        isScrolling = false;
+        queue();
+      }, 500);
+      queue();
+    };
+
     function playIntro(goHome) {
       if (goHome) window.scrollTo({ top: 0, behavior: 'instant' });
-      intro = true;
       seek(0);
       medium.play().catch(() => {
         if (!alive) return;
-        intro = false;
         queue();
       });
       queue();
     }
     playFromStart.current = playIntro;
+
     const stopOnHide = () => {
       if (document.visibilityState !== 'hidden') return;
-      intro = false;
       medium.pause();
     };
-    window.addEventListener('scroll', queue, { passive: true });
+
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', queue);
     medium.addEventListener('seeked', queue);
+    medium.addEventListener('timeupdate', queue);
+    medium.addEventListener('ended', queue);
     document.addEventListener('visibilitychange', stopOnHide);
+
     if (!attempted.current && window.scrollY <= 8) {
       attempted.current = true;
       playIntro(false);
     } else {
       queue();
     }
+
     return () => {
       alive = false;
       window.cancelAnimationFrame(frame);
+      window.clearTimeout(scrollStopTimer);
       medium.pause();
       playFromStart.current = null;
-      window.removeEventListener('scroll', queue);
+      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', queue);
       medium.removeEventListener('seeked', queue);
+      medium.removeEventListener('timeupdate', queue);
+      medium.removeEventListener('ended', queue);
       document.removeEventListener('visibilitychange', stopOnHide);
     };
   }, [active, masthead, seek, track, variant, video]);

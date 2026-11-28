@@ -1,7 +1,6 @@
 import React from 'react';
 import { Eye, Target, HeartHandshake, CheckCircle2 } from 'lucide-react';
 import ShatterText from '../common/ShatterText';
-import BlueprintTrace from '../layout/BlueprintTrace';
 
 export default function MorphUI() {
   const statementCards = [
@@ -9,98 +8,96 @@ export default function MorphUI() {
       id: 'vision',
       title: 'Vision',
       icon: <Eye className="w-6 h-6 text-blue-600 stroke-[2.2]" />,
-      text: 'To become the leading global provider of Project Management and Technology services, establishing the standard for excellence, reliability, and measurable value. We bridge strategy and precise execution.'
+      text: 'Our Vision is to become the leading provider of outstanding Project Management and Technology services, establishing the bar for excellence in the sector.'
     },
     {
       id: 'mission',
       title: 'Mission',
       icon: <Target className="w-6 h-6 text-blue-600 stroke-[2.2]" />,
-      text: 'We transform complex visions into tangible, measurable outcomes through innovative, integrated solutions and PMO-grade discipline that ensures precision and continuous client success.'
+      text: 'Our Mission is to empower Businesses with leading Project Management and Technology solutions that drive success and enable innovation.'
     },
     {
       id: 'values',
       title: 'Values',
       icon: <HeartHandshake className="w-6 h-6 text-blue-600 stroke-[2.2]" />,
-      text: "Excellence, Collaboration, Innovation, Reliability & Integrity. We operate as a dedicated extension of our clients' organizations, viewing our success as intertwined with theirs."
+      text: "At The Guardian Corp, we believe in being an extension of our customers’ company and view our success as intertwined with theirs. Our core values of integrity, collaboration, innovation, and customer satisfaction guide our actions."
     }
   ];
 
   return (
     <section id="about" className="site-section site-detail" aria-labelledby="about-title" tabIndex={-1}>
-    <BlueprintTrace variant="plan" sectionEdge />
-    <div className="section-content home-inner site-detail-layout">
-      {/* Left Column: ABOUT TGG LLC Typography Block */}
-      <div className="max-w-xs md:max-w-sm shrink-0 z-10">
-        {/* Category Tag */}
-        <span className="shatter-element text-xs font-bold text-blue-600 uppercase tracking-widest block mb-2">
-          <ShatterText>ABOUT TGG LLC</ShatterText>
-        </span>
+      <div className="section-content home-inner">
+        {/* Top Header Row: Expansive Left Narrative & Right Highlights */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-10 lg:mb-14">
+          {/* Main Title & Story */}
+          <div className="lg:col-span-7">
+            <span className="shatter-element text-xs font-bold text-brand-gradient uppercase tracking-widest block mb-2.5">
+              <ShatterText>ABOUT TGG LLC</ShatterText>
+            </span>
 
-        <h2 id="about-title" className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.15] mb-4">
-          <ShatterText>About The</ShatterText>{' '}
-          <ShatterText gradient className="inline-block pb-2">
-            Guardian Group LLC
-          </ShatterText>
-        </h2>
+            <h2 id="about-title" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.15] mb-4">
+              <ShatterText>About The</ShatterText>{' '}
+              <ShatterText gradient className="inline-block pb-1">
+                Guardian Group LLC
+              </ShatterText>
+            </h2>
 
-        {/* Paragraph Description from PDF Page 3 */}
-        <p className="shatter-element text-xs sm:text-sm text-slate-700 font-medium leading-relaxed mb-6">
-          The Guardian Group LLC is a trusted partner for organizations seeking exceptional project delivery
-          and operational excellence across India and the UAE.
-        </p>
+            <p className="shatter-element text-base sm:text-lg text-slate-700 font-medium leading-relaxed max-w-2xl mb-6">
+              The Guardian Group LLC is a trusted partner for organizations seeking exceptional project delivery
+              and operational excellence across India and the UAE.
+            </p>
 
-        {/* Highlights */}
-        <div className="shatter-element space-y-2.5 mb-7">
-          <div className="flex items-center gap-2.5">
-            <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
-            <span className="text-xs font-bold text-slate-900">Operating Across India & the UAE</span>
+            <div className="shatter-element">
+              <a href="#services" className="site-button site-button--outline inline-flex">Explore Core Services</a>
+            </div>
           </div>
-          <div className="flex items-center gap-2.5">
-            <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
-            <span className="text-xs font-bold text-slate-900">Multi-Million-Dollar Global Delivery</span>
-          </div>
-          <div className="flex items-center gap-2.5">
-            <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
-            <span className="text-xs font-bold text-slate-900">Dedicated Extension of Your Team</span>
+
+          {/* Highlights Card */}
+          <div className="lg:col-span-5 bg-slate-50/90 backdrop-blur-md rounded-2xl p-6 border border-slate-200/80 shadow-xs space-y-3.5">
+            <h4 className="text-xs font-bold text-brand-gradient uppercase tracking-wider mb-2">
+              Operational Standards
+            </h4>
+            <div className="flex items-center gap-3">
+              <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
+              <span className="text-sm font-bold text-slate-900">Operating Across India &amp; the UAE</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
+              <span className="text-sm font-bold text-slate-900">Multi-Million-Dollar Global Delivery</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
+              <span className="text-sm font-bold text-slate-900">Dedicated Extension of Your Team</span>
+            </div>
           </div>
         </div>
 
-        {/* Section CTA Button */}
-        <div className="shatter-element">
-          <a href="#services" className="site-button site-button--outline">Explore Core Services</a>
-        </div>
-      </div>
+        {/* 3 Spacious Statement Cards Grid (Full Container Width) */}
+        <div className="section-grid grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          {statementCards.map((card) => (
+            <div
+              key={card.id}
+              className="glass-card-final rounded-3xl p-7 lg:p-8 flex flex-col justify-between border border-white/90 shadow-xl transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl"
+            >
+              <div>
+                <div className="w-14 h-14 rounded-2xl bg-white/80 backdrop-blur-xl border border-white/90 flex items-center justify-center shadow-md shadow-blue-500/10 mb-5">
+                  {card.icon}
+                </div>
 
-      {/* Right Column: Our Statements 3 High-Legibility Frosted Glass Cards Grid */}
-      <div className="section-grid grid grid-cols-1 md:grid-cols-3 gap-5 max-w-4xl w-full ml-auto z-10 perspective-stage">
-        {statementCards.map((card) => (
-          <div
-            key={card.id}
-            className="glass-card-final rounded-3xl p-6 flex flex-col justify-between border border-white/90 shadow-2xl transition-transform hover:-translate-y-2"
-          >
-            <div>
-              {/* Embossed Square Icon Badge */}
-              <div className="w-14 h-14 rounded-2xl bg-white/70 backdrop-blur-xl border border-white/90 flex items-center justify-center shadow-md shadow-blue-500/10 mb-4">
-                {card.icon}
+                <h3 className="font-extrabold text-slate-950 text-xl lg:text-2xl leading-snug mb-3">
+                  <ShatterText>{card.title}</ShatterText>
+                </h3>
+
+                <p className="text-sm font-medium text-slate-700 leading-relaxed">
+                  {card.text}
+                </p>
               </div>
 
-              {/* Card Title */}
-              <h3 className="font-extrabold text-slate-950 text-xl leading-snug mb-3">
-                <ShatterText>{card.title}</ShatterText>
-              </h3>
-
-              {/* High-Contrast Statement Description Paragraph */}
-              <p className="text-xs font-semibold text-slate-900 leading-relaxed">
-                {card.text}
-              </p>
+              <div className="w-12 h-1 rounded-full bg-brand-gradient mt-8" />
             </div>
-
-            {/* Accent Line Indicator using Brand Gradient */}
-            <div className="w-10 h-1 rounded-full bg-brand-gradient mt-6" />
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
-    </div>
     </section>
   );
 }

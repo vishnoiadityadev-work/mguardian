@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import Navbar from './components/layout/Navbar';
-import StateControls from './components/layout/StateControls';
+import Footer from './components/layout/Footer';
 import HeroUI from './components/sections/HeroUI';
 import MorphUI from './components/sections/MorphUI';
 import ServicesUI from './components/sections/ServicesUI';
@@ -29,7 +29,7 @@ export default function App() {
         <ContactUI />
       </main>
 
-      <StateControls />
+      <Footer />
     </div>
   );
 }

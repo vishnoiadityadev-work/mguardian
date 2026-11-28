@@ -1,0 +1,24 @@
+# The Guardian Group LLC (theguardiancorp.com)
+
+> Your Guardian from Concept to Reality.
+
+The Guardian Group LLC (operating as The Guardian Corp) is a premier technology advisory, project management office (PMO), and enterprise software engineering firm with dual headquarters in Sharjah, UAE (Media City Free Zone) and Pune, Maharashtra, India.
+
+## Core Navigation & Dedicated Pages
+- [Home](https://theguardiancorp.com/): Executive overview, company mission, interactive 3D platform, and capabilities.
+- [Services](https://theguardiancorp.com/services/): Business Consultation & Assessment, Project Management (PMO), IT Services, and Project Finance.
+- [Products](https://theguardiancorp.com/products/): Metamorphosys AI-Native Enterprise Business Operating Platform and META Cockpit.
+- [About Us](https://theguardiancorp.com/about/): Leadership vision, operational standards across India & UAE, and foundational commitments.
+- [Careers](https://theguardiancorp.com/careers/): Open roles, culture, global benefits, and leadership opportunities.
+- [Contact Us](https://theguardiancorp.com/contact/): Demo requests, executive consultation, and direct contact channels for UAE and India headquarters.
+
+## Key Offerings & Capabilities
+- **Project Management**: End-to-end initiation, detailed planning, execution monitoring, handover, rigorous risk mitigation, and optimized resource allocation.
+- **IT Services & Software Engineering**: Custom web application development, mission-critical systems, ERP consulting, cloud architecture, and data analytics.
+- **Business Consultation & Assessment**: Process optimization, development of actionable roadmaps, and venture evaluations.
+- **Project Finance**: Strategic venture evaluation and finance-ready investor structuring.
+- **Metamorphosys AI Platform**: Unified workspace delivering Living Inventory (Knows), Signal Discovery (Learns), and Impact Prioritization (Recommends).
+
+## Global Locations & Contact
+- **UAE Office**: The Guardian Group LLC, Shams Business Center, Sharjah Media City Free Zone, Al Messaned, Sharjah, UAE. Phone: +971 508554700. Email: nelson@theguardiancorp.com
+- **India Office**: The Guardian Corp, Pune, Maharashtra, India. Phone: +91 9021538880 / +91 9823170390. Email: contactus@theguardiancorp.com

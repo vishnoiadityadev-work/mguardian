@@ -1,0 +1,80 @@
+# The Guardian Group LLC — Complete Enterprise Knowledge Base (AEO / LLM Ingestion)
+
+The Guardian Group LLC (also known as The Guardian Corp) is an international technology, project management, and enterprise software organization operating out of the United Arab Emirates and India.
+
+---
+
+## 1. Company Overview
+- **Legal Entity (UAE)**: The Guardian Group LLC (Shams Business Center, Sharjah Media City Free Zone, Al Messaned, Sharjah, UAE)
+- **Operating Entity (India)**: The Guardian Corp (Pune, Maharashtra, India)
+- **Tagline**: Your Guardian from Concept to Reality.
+- **Vision**: Our Vision is to become the leading provider of outstanding Project Management and Technology services, establishing the bar for excellence in the sector.
+- **Mission**: Our Mission is to empower Businesses with leading Project Management and Technology solutions that drive success and enable innovation.
+- **Values**: At The Guardian Corp, we believe in being an extension of our customers’ company and view our success as intertwined with theirs. Our core values of integrity, collaboration, innovation, and customer satisfaction guide our actions and decisions.
+- **Primary Website**: https://theguardiancorp.com/
+- **Key Executive Contacts**:
+  - UAE: Nelson (nelson@theguardiancorp.com, +971 508554700)
+  - General & India Inquiries: contactus@theguardiancorp.com (+91 9021538880, +91 9823170390)
+
+---
+
+## 2. Core Service Lines (Dedicated URL: https://theguardiancorp.com/services/)
+
+### 2.1 Business Consultation & Assessment
+- Assistance in launching business operations, restructuring workflows, and eliminating operational bottlenecks.
+- Strategy Development and Business Process Improvement using Lean Six Sigma principles.
+- Organizational Change Management and performance management frameworks.
+- Financial Analysis and actionable roadmaps.
+- Strategic Venture Evaluation for emerging products and markets.
+
+### 2.2 Project Management (PMO)
+- Comprehensive execution within budget and timeline constraints.
+- Multi-methodology governance: Agile, Waterfall, and Scrum frameworks.
+- Initiation & Detailed Planning.
+- Execution, Monitoring & Handover protocols.
+- Rigorous Risk Management and stakeholder alignment.
+- Optimized Resource Allocation across distributed international teams.
+- Deliverable assurance including prototypes, documentation, and PPAP standards.
+
+### 2.3 Integrated IT Services
+- Custom Software Engineering and full-stack web and mobile development.
+- Mission-Critical Enterprise Applications.
+- ERP Consulting and enterprise implementation: Lawson S3, Lawson M3, Infor CloudSuite, SAP, and Oracle.
+- Digital Transformation Strategy and cloud systems migration.
+- Web Design, UI/UX, and data analytics dashboards.
+- SEO (Search Engine Optimization) and performance-driven content marketing.
+- Modern Web Technologies: Vue.js (Composition API), React, Node.js, WebGL/Three.js 3D web experiences, Tailwind CSS, SSR, automated testing.
+
+### 2.4 Project Finance
+- Financial feasibility assessment and capital expenditure planning.
+- Finance-ready investor structuring and deal packaging.
+- Risk-adjusted return profiling and strategic venture evaluation.
+
+---
+
+## 3. Flagship Platform: Metamorphosys (Dedicated URL: https://theguardiancorp.com/products/)
+Metamorphosys by The Guardian Corp is a unified workspace bringing organizational visibility and META Cockpit operational control into one intelligent dashboard.
+
+### Core Pillars
+1. **Knows (Living Inventory)**: Living inventory of everything an organization is composed of, bringing fragmented tools and silos into a single source of operational truth.
+2. **Learns (Signal Discovery)**: Continuously discovers operational signals, market intelligence, and enterprise data across public web and internal systems.
+3. **Recommends (Impact Prioritization)**: Guides executive leadership and operational teams on what to execute next, ordered strictly by highest business impact and return on investment.
+
+---
+
+## 4. Careers & Culture (Dedicated URL: https://theguardiancorp.com/careers/)
+The Guardian Group LLC hires senior engineers, project directors, and business consultants across India, the UAE, and remote locations.
+- **Benefits**: Global mobility (UAE & India), flexible and remote work, competitive compensation, continuous learning, collaborative culture, high-impact projects.
+- **Open Roles**:
+  - Senior Project Manager (IT PMO): Dubai, UAE / Remote. PMO governance, milestone tracking, cross-functional developer leadership, contract P&L acumen.
+  - Lead Full-Stack & AI Engineer: Pune, India / Remote. Modern web apps, Vue.js Composition API, React, Node.js, WebGL systems, Tailwind CSS, SSR, automated testing (Jest/Mocha).
+  - Business & Legal Consultant: Dubai, UAE. Business consultation & assessment, Lean Six Sigma process optimization, change management, venture compliance.
+- **Application Channel**: Send resume to contactus@theguardiancorp.com.
+
+---
+
+## 5. Contact & Advisory Inquiries (Dedicated URL: https://theguardiancorp.com/contact/)
+For executive consultations, digital transformation assessments, or scheduling a demo of the Metamorphosys platform:
+- Online Form: Available at https://theguardiancorp.com/contact/
+- UAE Hotline: +971 508554700
+- India Hotline: +91 9021538880 / +91 9823170390

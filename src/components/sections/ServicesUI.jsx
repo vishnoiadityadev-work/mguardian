@@ -1,6 +1,5 @@
 import React from 'react';
 import { Banknote, Briefcase, SquareCode, UserRound } from 'lucide-react';
-import BlueprintTrace from '../layout/BlueprintTrace';
 
 const services = [
   {
@@ -40,18 +39,23 @@ const services = [
   {
     icon: Banknote,
     title: 'Project Finance',
-    detail: 'Project Financial Assistance',
-    capabilities: ['Strategic Venture Evaluation', 'Finance-Ready Investor Structuring'],
+    detail: 'We provide specialized Project Financial Assistance, strategic venture evaluation, and capital advisory. We assist enterprises in structuring investor-ready funding, risk mitigation, and capital allocation to ensure project solvency and sustained growth.',
+    detailTitle: 'Capital Advisory & Structuring',
+    capabilities: [
+      'Strategic Venture Evaluation',
+      'Finance-Ready Investor Structuring',
+      'Capital Allocation & Feasibility',
+      'Risk-Adjusted Return Profiling',
+    ],
   },
 ];
 
 export default function ServicesUI() {
   return (
     <section id="services" className="site-section home-inner" aria-labelledby="services-title" tabIndex={-1}>
-      <BlueprintTrace variant="layers" />
       <div className="home-services">
         <div className="home-services-intro">
-          <p className="home-eyebrow">STRATEGIC &amp; TECHNICAL EXPERTISE</p>
+          <p className="home-eyebrow text-brand-gradient">STRATEGIC &amp; TECHNICAL EXPERTISE</p>
           <h2 id="services-title">Our Core Services</h2>
           <p>We translate strategy into results across three interdependent domains: Project Management, Consulting, and Technology.</p>
         </div>

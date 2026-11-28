@@ -16,8 +16,37 @@ export function sectionIdFromHash(hash) {
   }
 }
 
+export function sectionIdFromPath(pathname) {
+  if (!pathname) return null;
+  const segment = pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  if (segment === 'services') return 'services';
+  if (segment === 'products') return 'products';
+  if (segment === 'about' || segment === 'about-us') return 'about';
+  if (segment === 'careers') return 'careers';
+  if (segment === 'contact' || segment === 'contact-us') return 'contact';
+  return null;
+}
+
 export function startHomepageAtHero() {
+  if (typeof window === 'undefined') return;
   const { history, location } = window;
+  
+  // Check if entering through a dedicated SEO page URL (e.g. /services/, /about/)
+  const pathSection = sectionIdFromPath(location.pathname);
+  if (pathSection) {
+    const scrollToSection = () => {
+      const el = document.getElementById(pathSection);
+      if (el) el.scrollIntoView({ block: 'start' });
+    };
+    if (document.readyState === 'complete') {
+      window.requestAnimationFrame(scrollToSection);
+    } else {
+      window.addEventListener('DOMContentLoaded', scrollToSection, { once: true });
+      window.addEventListener('load', scrollToSection, { once: true });
+    }
+    return;
+  }
+
   const entrySection = sectionIdFromHash(location.hash);
   // A full page load starts at Home; specific bookmarks like #open-roles still work.
   if (entrySection && !sectionLinks.some(([id]) => id === entrySection)) return;

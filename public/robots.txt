@@ -1,0 +1,51 @@
+# Robots.txt for The Guardian Group LLC (theguardiancorp.com)
+# Configured for standard Search Engine Optimization (SEO) & Answer Engine Optimization (AEO)
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /external-form/
+
+# OpenAI / ChatGPT / SearchGPT
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Perplexity AI Engine
+User-agent: PerplexityBot
+Allow: /
+
+# Anthropic Claude
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+Allow: /
+
+# Google Search & Gemini Extended
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Microsoft Bing & Copilot
+User-agent: Bingbot
+Allow: /
+
+# Apple Intelligence
+User-agent: Applebot
+User-agent: Applebot-Extended
+Allow: /
+
+# Cohere AI
+User-agent: cohere-ai
+Allow: /
+
+# Common Crawl & Open Web Ingestion
+User-agent: CCBot
+Allow: /
+
+# Canonical Sitemaps
+Sitemap: https://theguardiancorp.com/sitemap.xml

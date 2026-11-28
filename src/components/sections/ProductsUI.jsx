@@ -1,6 +1,5 @@
 import React from 'react';
 import { Database, LayoutDashboard, ListChecks, Radio, Sparkles, TrendingUp, Workflow } from 'lucide-react';
-import BlueprintTrace from '../layout/BlueprintTrace';
 
 const cockpitViews = [
   [LayoutDashboard, 'Overview'],
@@ -84,12 +83,11 @@ function CockpitPreview() {
 export default function ProductsUI() {
   return (
     <section id="products" className="site-section home-inner site-product" aria-labelledby="products-title" tabIndex={-1}>
-      <BlueprintTrace variant="workflow" />
       <div className="home-flagship">
         <div className="home-flagship-copy">
-          <p className="home-product-label">FLAGSHIP ENTERPRISE PLATFORM</p>
+          <p className="home-product-label text-brand-gradient">FLAGSHIP ENTERPRISE PLATFORM</p>
           <h2 id="products-title">Metamorphosys</h2>
-          <p className="home-product-subtitle">The AI-Native Business Operating Platform</p>
+          <p className="home-product-subtitle text-brand-gradient font-semibold">The AI-Native Business Operating Platform</p>
           <p>Metamorphosys by The Guardian Corp is a unified workspace bringing organizational visibility and META Cockpit operational control into one intelligent dashboard.</p>
           <ul className="home-product-capabilities">
             {platformCapabilities.map((capability) => <li key={capability}>{capability}</li>)}
@@ -109,7 +107,7 @@ export default function ProductsUI() {
             <Icon className="home-line-icon" strokeWidth={1.5} aria-hidden="true" />
             <div>
               <h3>{title}</h3>
-              <p className="home-pillar-label">{subtitle}</p>
+              <p className="home-pillar-label text-brand-gradient font-bold">{subtitle}</p>
               <p>{body}</p>
             </div>
           </article>

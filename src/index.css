@@ -17,11 +17,16 @@
 }
 
 .bg-brand-gradient {
-  background: linear-gradient(120deg, #5838c8, #12a9c3);
+  background: linear-gradient(135deg, #6b3ba7 0%, #3b82f6 55%, #0ea5e9 100%);
 }
 
 .text-brand-gradient {
-  color: #5636c5;
+  background: linear-gradient(135deg, #6b3ba7 0%, #3b82f6 55%, #0ea5e9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  display: inline-block;
 }
 
 ::-webkit-scrollbar {

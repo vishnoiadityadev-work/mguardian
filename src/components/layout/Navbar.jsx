@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import brandLogo from '../../assets/brand-logo.png';
-import { sectionIdFromHash, sectionLinks } from '../../navigation/sectionHistory.js';
+import { sectionIdFromHash, sectionIdFromPath, sectionLinks } from '../../navigation/sectionHistory.js';
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -47,10 +47,13 @@ export default function Navbar() {
     syncHeaderSize();
     const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(syncHeaderSize) : null;
     observer?.observe(navHeader);
-    // Scroll to bookmarks for specific content once React has rendered it.
-    const targetId = sectionIdFromHash(window.location.hash);
+    // Scroll to bookmarks or dedicated page sections once React has rendered it.
+    const pathTarget = sectionIdFromPath(window.location.pathname);
+    const hashTarget = sectionIdFromHash(window.location.hash);
+    const targetId = pathTarget || hashTarget;
     if (targetId) {
       document.getElementById(targetId)?.scrollIntoView({ block: 'start' });
+      setCurrentSection(targetId);
     }
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', syncHeaderSize);
