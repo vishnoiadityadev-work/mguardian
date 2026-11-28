@@ -17,7 +17,7 @@ function seoPagesPlugin() {
         const url = req.url.split('?')[0]
         const matched = sections.find((s) => url === `/${s}` || url === `/${s}/`)
         if (matched && req.headers.accept?.includes('text/html')) {
-          const filePath = resolve(__dirname, `${matched}/index.html`)
+          const filePath = resolve(__dirname, 'pages', `${matched}/index.html`)
           if (fs.existsSync(filePath)) {
             const raw = fs.readFileSync(filePath, 'utf-8')
             server
@@ -44,7 +44,7 @@ function seoPagesPlugin() {
       const assetsBlock = [...styleTags, ...scriptTags].join('\n    ')
 
       for (const section of sections) {
-        const srcPath = resolve(__dirname, `${section}/index.html`)
+        const srcPath = resolve(__dirname, 'pages', `${section}/index.html`)
         if (!fs.existsSync(srcPath)) continue
         const srcHtml = fs.readFileSync(srcPath, 'utf-8')
         const outHtml = srcHtml.replace(
