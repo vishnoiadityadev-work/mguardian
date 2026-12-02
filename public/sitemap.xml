@@ -27,6 +27,14 @@
     <priority>0.9</priority>
   </url>
 
+  <!-- Dedicated Metamorphosys Platform Page -->
+  <url>
+    <loc>https://theguardiancorp.com/metamorphosys/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
   <!-- About The Guardian Group LLC -->
   <url>
     <loc>https://theguardiancorp.com/about/</loc>

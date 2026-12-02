@@ -1,0 +1,156 @@
+@theme static {
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem);
+  --text-display: clamp(2.65rem, 4.4vw + 1rem, 4.75rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.35rem);
+  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.35rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --color-paper: oklch(97.1% 0.005 265);
+  --color-paper-2: oklch(94.6% 0.008 265);
+  --color-paper-3: oklch(91.5% 0.011 265);
+  --color-surface: oklch(99.2% 0.004 265);
+  --color-ink: oklch(16.5% 0.022 282);
+  --color-ink-2: oklch(30% 0.018 282);
+  --color-muted: oklch(44% 0.016 282);
+  --color-rule: oklch(85% 0.012 272);
+  --color-rule-2: oklch(68% 0.02 276);
+  --color-accent: oklch(38% 0.165 292);
+  --color-accent-ink: oklch(98.5% 0.005 265);
+  --color-accent-wash: oklch(94.8% 0.022 292);
+  --color-accent-edge: oklch(84% 0.045 292);
+  --color-focus: oklch(44% 0.19 292);
+  --color-error: oklch(50% 0.19 27);
+  --color-success: oklch(45% 0.12 152);
+  --color-teal: oklch(44% 0.095 198);
+
+  --color-ink-band: oklch(16% 0.024 282);
+  --color-ink-band-2: oklch(23% 0.028 288);
+  --color-ink-band-ink: oklch(97% 0.005 265);
+  --color-ink-band-muted: oklch(78% 0.014 275);
+  --color-ink-band-rule: oklch(100% 0 0 / 0.14);
+
+  --font-display: "Castoro", ui-serif, Georgia, serif;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-body);
+
+  --radius-card: 16px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 8px oklch(17% 0.022 282 / 0.05);
+  --shadow-elevated: 0 12px 28px -8px oklch(17% 0.022 282 / 0.10);
+  --tracking-display: -0.02em;
+}
+
+:root {
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --dur-fast: 180ms;
+  --dur-med: 320ms;
+  --dur-slow: 580ms;
+
+  --container: 1440px;
+  --gutter: clamp(1rem, 4vw, 4rem);
+  --gap-columns: 32px;
+  --section-gap-s: 120px;
+  --section-gap: 144px;
+  --section-gap-l: 176px;
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  --rule-hair: 1px;
+  --display-weight: 400;
+
+  --color-header-bg: color-mix(in oklab, var(--color-surface) 92%, transparent);
+  --color-backdrop: oklch(16% 0.024 282 / 0.45);
+  --color-focus-ring: color-mix(in oklab, var(--color-focus) 24%, transparent);
+  --color-accent-tint: color-mix(in oklab, var(--color-accent) 10%, transparent);
+  --color-accent-tint-strong: color-mix(in oklab, var(--color-accent) 16%, transparent);
+  --color-success-tint: color-mix(in oklab, var(--color-success) 12%, transparent);
+  --color-paper-soft: color-mix(in oklab, var(--color-surface) 92%, transparent);
+  --color-paper-fade: color-mix(in oklab, var(--color-paper) 94%, transparent);
+  --color-paper-mid-fade: color-mix(in oklab, var(--color-paper) 48%, transparent);
+  --color-scrollbar-track: var(--color-paper-2);
+  --color-scrollbar-thumb: var(--color-rule-2);
+  --color-scrollbar-thumb-hover: var(--color-muted);
+  --color-spinner-track: color-mix(in oklab, var(--color-accent-ink) 45%, transparent);
+
+  /* Compatibility mappings for existing layout stylesheets */
+  --site-paper: var(--color-paper);
+  --site-navy: var(--color-ink);
+  --site-ink: var(--color-ink-2);
+  --site-muted: var(--color-muted);
+  --site-violet: var(--color-accent);
+  --site-purple: var(--color-accent);
+  --site-cyan: var(--color-teal);
+  --site-border: var(--color-rule);
+  --site-card-shadow: var(--shadow-card);
+  --site-serif: var(--font-display);
+  --site-gutter: var(--gutter);
+  --site-measure: min(85rem, 100% - 2 * var(--site-gutter));
+  --site-header-fallback: 4.5rem;
+  --hero-surface: var(--color-paper);
+
+  --mt-ink: var(--color-ink);
+  --mt-ink-soft: var(--color-ink-2);
+  --mt-ink-faint: var(--color-muted);
+  --mt-surface: var(--color-surface);
+  --mt-surface-soft: var(--color-paper-2);
+  --mt-line: var(--color-rule);
+  --mt-line-strong: var(--color-rule-2);
+  --mt-navy: var(--color-ink);
+  --mt-navy-soft: var(--color-ink-2);
+  --mt-blue: var(--color-accent);
+  --mt-blue-deep: var(--color-ink-band-2);
+  --mt-cyan: var(--color-teal);
+  --mt-purple: var(--color-accent);
+  --mt-success: var(--color-success);
+  --mt-danger: var(--color-error);
+}
+
+@media (max-width: 60rem) {
+  :root {
+    --section-gap-s: 80px;
+    --section-gap: 96px;
+    --section-gap-l: 120px;
+  }
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --section-gap-s: 56px;
+    --section-gap: 72px;
+    --section-gap-l: 96px;
+    --gap-columns: 16px;
+  }
+}

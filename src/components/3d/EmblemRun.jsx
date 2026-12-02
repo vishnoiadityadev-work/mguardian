@@ -7,7 +7,7 @@ function GlassStill() {
   return (
     <picture>
       <source media="(max-width: 639px)" srcSet={compactStill} />
-      <img src={still} width={800} height={800} alt="" decoding="async" loading="lazy" />
+      <img src={still} width={800} height={800} alt="" decoding="async" />
     </picture>
   );
 }

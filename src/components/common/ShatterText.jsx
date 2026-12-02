@@ -1,8 +1,8 @@
 import React from 'react';
 
-// Keep the existing type treatment without creating a layer for every letter.
-export default function ShatterText({ children, className = '', as: Component = 'span', gradient = false }) {
-  if (Component === 'span' && !className && !gradient && typeof children === 'string') return children;
-  const classes = gradient ? ('text-brand-gradient ' + className).trim() : className;
+// Render clean single-voice display or inline typography without gradient text clipping.
+export default function ShatterText({ children, className = '', as: Component = 'span', accent = false }) {
+  if (Component === 'span' && !className && !accent && typeof children === 'string') return children;
+  const classes = accent ? ('text-accent ' + className).trim() : className;
   return <Component className={classes || undefined}>{children}</Component>;
 }

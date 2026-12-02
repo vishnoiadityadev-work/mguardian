@@ -1,3 +1,5 @@
+/* Hallmark · shape: Editorial Multi-band · genre: editorial · theme: brand · redesign: full · footer: editorial-split · copy: verbatim · v2.0.0 */
+
 .blueprint-trace {
   display: block;
   width: 100%;
@@ -9,25 +11,30 @@
 }
 
 .blueprint-trace-guide {
-  stroke: #c6cde0;
+  stroke: var(--color-rule);
   stroke-width: 1;
   stroke-dasharray: 2 5;
 }
 
-.blueprint-trace-violet { stroke: #5b38d1; }
-.blueprint-trace-teal { stroke: #08778d; }
+.blueprint-trace-violet { stroke: var(--color-accent); }
+.blueprint-trace-teal { stroke: var(--color-teal); }
 
 [data-blueprint-draw] {
   stroke-dasharray: 100 100;
   stroke-dashoffset: calc(100 - var(--blueprint-progress, 100));
+  transition: stroke-dashoffset 280ms var(--ease-fluid, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .home-body > .blueprint-trace,
-#products > .blueprint-trace {
+#products > /* Hallmark · shape: Editorial Multi-band · genre: editorial · theme: brand · redesign: full · footer: editorial-split · copy: verbatim · v2.0.0 */
+
+.blueprint-trace {
   margin-block-end: .75rem;
 }
 
-#services > .blueprint-trace {
+#services > /* Hallmark · shape: Editorial Multi-band · genre: editorial · theme: brand · redesign: full · footer: editorial-split · copy: verbatim · v2.0.0 */
+
+.blueprint-trace {
   margin-block-start: clamp(.6rem, 1.15vw, 1.1rem);
 }
 

@@ -7,6 +7,18 @@ export const sectionLinks = [
   ['contact', 'Contact Us'],
 ];
 
+export const METAMORPHOSYS_PATH = '/metamorphosys';
+
+export const PAGE_PATHS = {
+  home: '/',
+  services: '/services',
+  products: '/metamorphosys',
+  metamorphosys: '/metamorphosys',
+  about: '/about',
+  careers: '/careers',
+  contact: '/contact',
+};
+
 export function sectionIdFromHash(hash) {
   const id = hash.slice(1);
   try {
@@ -16,34 +28,33 @@ export function sectionIdFromHash(hash) {
   }
 }
 
-export function sectionIdFromPath(pathname) {
-  if (!pathname) return null;
+export function getPageFromPath(pathname) {
+  if (!pathname) return 'home';
   const segment = pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
   if (segment === 'services') return 'services';
-  if (segment === 'products') return 'products';
+  if (segment === 'products' || segment === 'metamorphosys') return 'metamorphosys';
   if (segment === 'about' || segment === 'about-us') return 'about';
   if (segment === 'careers') return 'careers';
   if (segment === 'contact' || segment === 'contact-us') return 'contact';
-  return null;
+  return 'home';
+}
+
+export function isMetamorphosysPath(pathname) {
+  return getPageFromPath(pathname) === 'metamorphosys';
+}
+
+export function sectionIdFromPath(pathname) {
+  const page = getPageFromPath(pathname);
+  return page === 'home' ? null : page;
 }
 
 export function startHomepageAtHero() {
   if (typeof window === 'undefined') return;
   const { history, location } = window;
-  
-  // Check if entering through a dedicated SEO page URL (e.g. /services/, /about/)
-  const pathSection = sectionIdFromPath(location.pathname);
-  if (pathSection) {
-    const scrollToSection = () => {
-      const el = document.getElementById(pathSection);
-      if (el) el.scrollIntoView({ block: 'start' });
-    };
-    if (document.readyState === 'complete') {
-      window.requestAnimationFrame(scrollToSection);
-    } else {
-      window.addEventListener('DOMContentLoaded', scrollToSection, { once: true });
-      window.addEventListener('load', scrollToSection, { once: true });
-    }
+
+  // Dedicated section pages start cleanly at the top of their own view.
+  if (getPageFromPath(location.pathname) !== 'home') {
+    window.scrollTo(0, 0);
     return;
   }
 

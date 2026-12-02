@@ -357,8 +357,7 @@ export default function ClientCaptureForm() {
       {successMessage ? (
         <div className="mt-success" role="status">
           <span className="mt-success__icon"><Check /></span>
-          <p className="mt-kicker">Request received</p>
-          <h2>Thank you. We’ll take it from here.</h2>
+          <h2>Request received. We’ll take it from here.</h2>
           <p>{successMessage}</p>
           <p className="mt-success__note">
             Our team will review your details and contact you with the next steps.
@@ -372,11 +371,10 @@ export default function ClientCaptureForm() {
           <header className="mt-form__header">
             <div className="mt-form__heading">
               <div>
-                <p className="mt-kicker">{step.eyebrow}</p>
                 <h2 tabIndex="-1" ref={headingRef}>{step.title}</h2>
                 <p>{step.copy}</p>
               </div>
-              <span className="mt-time">≈ 4 min</span>
+              <span className="mt-time num">{step.eyebrow}, ≈ 4 min</span>
             </div>
 
             <ol
@@ -394,12 +392,12 @@ export default function ClientCaptureForm() {
                       onClick={() => index < activeStep && moveToStep(index)}
                       disabled={isSubmitting || index > activeStep}
                       aria-current={isActive ? 'step' : undefined}
-                      aria-label={`${item.short}${isComplete ? ', completed' : ''}`}
                     >
                       <span className="mt-progress__marker">
-                        {isComplete ? <Check /> : index + 1}
-                      </span>
+                        {isComplete ? <Check aria-hidden="true" /> : index + 1}
+                      </span>{' '}
                       <span>{item.short}</span>
+                      {isComplete && <span className="sr-only">, completed</span>}
                     </button>
                   </li>
                 );
@@ -437,7 +435,7 @@ export default function ClientCaptureForm() {
                 <div className="mt-field mt-field--wide">
                   <label htmlFor="fullName">Full name <span>*</span></label>
                   <div className="mt-name-input">
-                    <select id="salutation" name="salutation" defaultValue="Mr." aria-label="Salutation" required>
+                    <select id="salutation" name="salutation" defaultValue="Mr." aria-label="Salutation" autoComplete="honorific-prefix" required>
                       <option value="Mr.">Mr.</option>
                       <option value="Ms.">Ms.</option>
                       <option value="Mrs.">Mrs.</option>
@@ -454,7 +452,7 @@ export default function ClientCaptureForm() {
 
                 <div className="mt-field">
                   <label htmlFor="jobRole">Your role <span>*</span></label>
-                  <select id="jobRole" name="jobRole" required defaultValue="">
+                  <select id="jobRole" name="jobRole" autoComplete="organization-title" required defaultValue="">
                     <option value="" disabled>Select your role</option>
                     <option value="founder">Founder / CEO</option>
                     <option value="director">Director / VP</option>
@@ -466,7 +464,7 @@ export default function ClientCaptureForm() {
 
                 <div className="mt-field">
                   <label htmlFor="country">Country <span>*</span></label>
-                  <select id="country" name="country" value={country} onChange={handleCountryChange} required>
+                  <select id="country" name="country" autoComplete="country" value={country} onChange={handleCountryChange} required>
                     <option value="india">India</option>
                     <option value="usa">United States</option>
                     <option value="uae">United Arab Emirates</option>
@@ -541,10 +539,10 @@ export default function ClientCaptureForm() {
                   <label htmlFor="companySize">Company size <span>*</span></label>
                   <select id="companySize" name="companySize" required defaultValue="">
                     <option value="" disabled>Select team size</option>
-                    <option value="1-10">1–10 employees</option>
-                    <option value="11-50">11–50 employees</option>
-                    <option value="51-200">51–200 employees</option>
-                    <option value="201-500">201–500 employees</option>
+                    <option value="1-10">1 to 10 employees</option>
+                    <option value="11-50">11 to 50 employees</option>
+                    <option value="51-200">51 to 200 employees</option>
+                    <option value="201-500">201 to 500 employees</option>
                     <option value="500+">500+ employees</option>
                   </select>
                 </div>
@@ -572,9 +570,9 @@ export default function ClientCaptureForm() {
                 <div className="mt-field">
                   <label htmlFor="billingCurrency">Preferred currency <span>*</span></label>
                   <select id="billingCurrency" name="billingCurrency" value={currency} onChange={(event) => setCurrency(event.target.value)} required>
-                    <option value="INR">INR — Indian Rupee</option>
-                    <option value="USD">USD — US Dollar</option>
-                    <option value="AED">AED — UAE Dirham</option>
+                    <option value="INR">INR (Indian Rupee)</option>
+                    <option value="USD">USD (US Dollar)</option>
+                    <option value="AED">AED (UAE Dirham)</option>
                   </select>
                 </div>
               </div>
@@ -603,16 +601,17 @@ export default function ClientCaptureForm() {
 
                 <div className="mt-field">
                   <label htmlFor="idNumber">Document number <span>*</span></label>
-                  <input type="text" id="idNumber" name="idNumber" placeholder="Enter document number" required />
+                  <input type="text" id="idNumber" name="idNumber" placeholder="Enter document number" autoComplete="off" required />
                 </div>
 
                 <div className="mt-field mt-field--wide">
-                  <label>Identity document <span>*</span></label>
+                  <span id="idDocument-label" className="mt-field-heading">Identity document <span>*</span></span>
                   <div className={`mt-upload ${documentName ? 'has-file' : ''}`}>
                     <input
                       type="file"
                       id="idDocument"
                       name="idDocument"
+                      aria-labelledby="idDocument-label"
                       accept=".pdf,.doc,.docx,.jpg,.jpeg,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg"
                       onChange={handleDocumentChange}
                       required

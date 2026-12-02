@@ -1,15 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
-import brandLogo from '../../assets/brand-logo.png';
+import { Menu, X } from 'lucide-react';
+import guardianCrest from '../../assets/guardian-crest.png';
+import guardianBanner from '../../assets/guardian-banner.png';
 import { sectionIdFromHash, sectionIdFromPath, sectionLinks } from '../../navigation/sectionHistory.js';
 
-export default function Navbar() {
+export default function Navbar({ activePage = 'home', onNavigateSection }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [currentSection, setCurrentSection] = useState('home');
   const menuToggle = useRef(null);
   const header = useRef(null);
 
   useEffect(() => {
-    const sections = sectionLinks.map(([id]) => document.getElementById(id)).filter(Boolean);
     const navHeader = header.current;
     const rootStyle = document.documentElement.style;
     let headerHeight = 0;
@@ -18,6 +19,8 @@ export default function Navbar() {
 
     function updateCurrentSection() {
       frame = 0;
+      if (activePage !== 'home') return;
+      const sections = sectionLinks.map(([id]) => document.getElementById(id)).filter(Boolean);
       const readingLine = headerHeight + 24;
       const scroller = document.scrollingElement;
       const atEnd = scroller && scroller.scrollTop > 0 &&
@@ -47,13 +50,15 @@ export default function Navbar() {
     syncHeaderSize();
     const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(syncHeaderSize) : null;
     observer?.observe(navHeader);
-    // Scroll to bookmarks or dedicated page sections once React has rendered it.
-    const pathTarget = sectionIdFromPath(window.location.pathname);
-    const hashTarget = sectionIdFromHash(window.location.hash);
-    const targetId = pathTarget || hashTarget;
-    if (targetId) {
-      document.getElementById(targetId)?.scrollIntoView({ block: 'start' });
-      setCurrentSection(targetId);
+    if (activePage === 'home') {
+      // Scroll to bookmarks or dedicated page sections once React has rendered it.
+      const pathTarget = sectionIdFromPath(window.location.pathname);
+      const hashTarget = sectionIdFromHash(window.location.hash);
+      const targetId = pathTarget || hashTarget;
+      if (targetId) {
+        document.getElementById(targetId)?.scrollIntoView({ block: 'start' });
+        setCurrentSection(targetId);
+      }
     }
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', syncHeaderSize);
@@ -66,7 +71,7 @@ export default function Navbar() {
       window.removeEventListener('resize', syncHeaderSize);
       window.removeEventListener('hashchange', scheduleUpdate);
     };
-  }, []);
+  }, [activePage]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -81,6 +86,37 @@ export default function Navbar() {
     setMenuOpen(false);
   }
 
+  function handleNavClick(sectionId, event) {
+    closeMenu();
+    if (activePage !== 'home' && onNavigateSection) {
+      onNavigateSection(sectionId, event);
+    }
+  }
+
+  function handleBrandClick(event) {
+    closeMenu();
+    if (activePage !== 'home' && onNavigateSection) {
+      onNavigateSection('home', event);
+      return;
+    }
+    if (typeof window !== 'undefined') {
+      event.preventDefault();
+      if (window.location.hash || window.location.pathname !== '/') {
+        try {
+          if (window.location.protocol !== 'file:') {
+            window.history.pushState({ page: 'home' }, '', '/');
+          } else if (window.location.hash) {
+            window.history.replaceState({ page: 'home' }, '', window.location.pathname + window.location.search);
+          }
+        } catch {
+          // Ignore origin history errors on standalone file:// previews.
+        }
+      }
+      const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+    }
+  }
+
   function handleBlur(event) {
     if (menuOpen && !event.currentTarget.contains(event.relatedTarget)) closeMenu();
   }
@@ -91,35 +127,48 @@ export default function Navbar() {
     menuToggle.current?.focus();
   }
 
+  const displayedSection =
+    activePage === 'metamorphosys' ? 'products' : activePage === 'home' ? currentSection : activePage;
+  const hashPrefix = activePage === 'home' ? '#' : '/#';
+
   return (
     <header className="site-header" ref={header}>
+      {menuOpen && (
+        <div
+          className="site-menu-backdrop"
+          aria-hidden="true"
+          onClick={closeMenu}
+        />
+      )}
       <nav aria-label="Main navigation" onKeyDown={handleKeyDown} onBlur={handleBlur} className="site-navbar">
-        <a href="#home" onClick={closeMenu}
+        <a href="/" onClick={handleBrandClick}
           className="site-brand"
-          aria-label="The Guardian Group LLC, home">
-          <img src={brandLogo} width={1024} height={139}
-            alt="The Guardian Group LLC - Your Guardian from Concept to Reality"
-          />
+          aria-label="The Guardian Corp, home">
+          <img src={guardianCrest} width={309} height={326} alt="" className="site-brand-crest" />
+          <img src={guardianBanner} width={1024} height={137} alt="The Guardian Corp" className="site-brand-banner" />
         </a>
 
         <button type="button" className="site-menu-toggle"
           ref={menuToggle} aria-controls="site-nav-links" aria-expanded={menuOpen}
+          aria-label={menuOpen ? 'Close menu' : 'Menu'}
           onClick={() => setMenuOpen((open) => !open)}>
-          {menuOpen ? 'Close' : 'Menu'}
+          {menuOpen ? <X size={20} strokeWidth={2.2} aria-hidden="true" /> : <Menu size={20} strokeWidth={2.2} aria-hidden="true" />}
         </button>
 
-        <div id="site-nav-links" data-menu-open={menuOpen} className="site-nav-links">
-          {sectionLinks.map(([section, label]) => (
-            <a key={section} href={'#' + section} onClick={closeMenu}
-              aria-current={currentSection === section ? 'location' : undefined}>
-              {label}
-            </a>
-          ))}
-        </div>
+        <div className="site-nav-drawer" data-menu-open={menuOpen}>
+          <div id="site-nav-links" data-menu-open={menuOpen} className="site-nav-links">
+            {sectionLinks.map(([section, label]) => (
+              <a key={section} href={hashPrefix + section} onClick={(event) => handleNavClick(section, event)}
+                aria-current={displayedSection === section ? 'location' : undefined}>
+                {label}
+              </a>
+            ))}
+          </div>
 
-        <a href="#contact" onClick={closeMenu} className="site-nav-cta site-button">
-          Get Started
-        </a>
+          <a href={hashPrefix + 'contact'} onClick={(event) => handleNavClick('contact', event)} className="site-nav-cta site-button site-button--outline">
+            Get Started
+          </a>
+        </div>
       </nav>
     </header>
   );

@@ -1,48 +1,80 @@
+/* Hallmark · shape: Editorial Multi-band · genre: editorial · theme: brand · redesign: full
+ * paper: oklch(97.1% 0.005 265) · accent: oklch(38% 0.165 292) · display: Castoro · body: IBM Plex Sans · hero: Settled · nav: sticky-bar · footer: editorial-split · signature: scroll-scrubbed architectural blueprint film
+ * axes: light/roman-serif/chromatic-purple · posture: restrained · contrast: pass · fold: pass · copy: verbatim · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E5 S4 R5 V5 · weakest: P, copy must stay brand-verbatim per owner structure while eliminating tracked-caps eyebrows, nested card chrome, and purple-blue gradients */
+
 @import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
 
-@layer base {
-  :root {
-    --brand-purple: #6b3ba7;
-    --brand-blue: #3b82f6;
-    --brand-cyan: #0ea5e9;
+.bg-brand-accent {
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.text-brand-accent {
+  color: var(--color-accent);
+}
+
+/* Scroll-triggered reveals are hidden only when JavaScript is active and off-screen. */
+.js [data-reveal='pending'] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.988);
+}
+
+[data-reveal='visible'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity var(--dur-med) var(--ease-fluid) var(--reveal-delay, 0ms),
+    transform var(--dur-slow) var(--ease-fluid) var(--reveal-delay, 0ms);
+}
+
+/* Smooth page transitions when switching between homepage and dedicated subpages */
+.page-transition-stage {
+  animation: pageStageIn var(--dur-short) var(--ease-out) both;
+}
+
+@keyframes pageStageIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal='pending'] {
+    opacity: 1;
+    transform: none;
   }
 
-  body {
-    margin: 0;
-    background: #f5f6f8;
-    color: #0d1321;
-    font-family: Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;
-    -webkit-font-smoothing: antialiased;
+  [data-reveal='visible'],
+  .page-transition-stage {
+    transition: none;
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 }
 
-.bg-brand-gradient {
-  background: linear-gradient(135deg, #6b3ba7 0%, #3b82f6 55%, #0ea5e9 100%);
-}
-
-.text-brand-gradient {
-  background: linear-gradient(135deg, #6b3ba7 0%, #3b82f6 55%, #0ea5e9 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  display: inline-block;
-}
-
+/* Custom sleek scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #eef0f4;
+  background: var(--color-scrollbar-track);
 }
 
 ::-webkit-scrollbar-thumb {
-  border-radius: 9999px;
-  background: #acb3c2;
+  background: var(--color-scrollbar-thumb);
+  border-radius: var(--radius-pill);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #7f899c;
+  background: var(--color-scrollbar-thumb-hover);
 }
-

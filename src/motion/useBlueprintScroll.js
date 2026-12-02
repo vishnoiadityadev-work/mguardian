@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 
-export function useBlueprintScroll(main) {
+export function useBlueprintScroll(main, activePage = 'home') {
   useEffect(() => {
+    if (!main.current) return undefined;
     const tracks = [...main.current.querySelectorAll('[data-blueprint-track]')];
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const lastDrawn = tracks.map(() => -1);
@@ -40,5 +41,5 @@ export function useBlueprintScroll(main) {
       window.removeEventListener('resize', queue);
       reduced.removeEventListener('change', queue);
     };
-  }, [main]);
+  }, [main, activePage]);
 }

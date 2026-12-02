@@ -8,7 +8,8 @@ import { fileURLToPath } from 'node:url'
 const __dirname = fileURLToPath(new URL('.', import.meta.url))
 
 function seoPagesPlugin() {
-  const sections = ['services', 'products', 'about', 'careers', 'contact']
+  const sections = ['services', 'products', 'about', 'careers', 'contact', 'metamorphosys']
+  const templateFor = (slug) => (slug === 'metamorphosys' ? 'products' : slug)
 
   return {
     name: 'guardian-seo-aeo-pages',
@@ -17,7 +18,7 @@ function seoPagesPlugin() {
         const url = req.url.split('?')[0]
         const matched = sections.find((s) => url === `/${s}` || url === `/${s}/`)
         if (matched && req.headers.accept?.includes('text/html')) {
-          const filePath = resolve(__dirname, 'pages', `${matched}/index.html`)
+          const filePath = resolve(__dirname, 'pages', `${templateFor(matched)}/index.html`)
           if (fs.existsSync(filePath)) {
             const raw = fs.readFileSync(filePath, 'utf-8')
             server
@@ -44,7 +45,7 @@ function seoPagesPlugin() {
       const assetsBlock = [...styleTags, ...scriptTags].join('\n    ')
 
       for (const section of sections) {
-        const srcPath = resolve(__dirname, 'pages', `${section}/index.html`)
+        const srcPath = resolve(__dirname, 'pages', `${templateFor(section)}/index.html`)
         if (!fs.existsSync(srcPath)) continue
         const srcHtml = fs.readFileSync(srcPath, 'utf-8')
         const outHtml = srcHtml.replace(
@@ -64,7 +65,9 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), seoPagesPlugin()],
   server: {
     allowedHosts: [
-      'chant-kangaroo-cancel.ngrok-free.dev',
+      '.ngrok-free.dev',
+      '.ngrok-free.app',
+      '.ngrok.io',
     ],
   },
 })
