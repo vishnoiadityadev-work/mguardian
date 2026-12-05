@@ -1,50 +1,87 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import { Workflow } from 'lucide-react';
 import { cockpitViews } from '../../data/metamorphosys';
 
 /**
- * Shared Metamorphosys AI Cockpit preview widget used in compact teaser mode on
- * the homepage and interactive tab mode on the dedicated Metamorphosys page.
+ * Interactive Meta-Morphosys Nucleus concept preview showing Nucleus, Four Stages,
+ * ZEN Mode, and Autopilot without fabricated SaaS telemetry.
  */
-export default function CockpitPreview({ interactive = false, caption = 'Illustrative view', withBlueprintTrack = false }) {
+export default function CockpitPreview({ interactive = false, caption = 'Nucleus Concept Preview', withBlueprintTrack = false }) {
   const [selectedViewId, setSelectedViewId] = useState(cockpitViews[0].id);
+  const baseId = useId();
   const currentView = interactive
     ? (cockpitViews.find((view) => view.id === selectedViewId) || cockpitViews[0])
     : cockpitViews[0];
 
+  const handleKeyDown = (event, index) => {
+    if (!interactive) return;
+    let nextIndex = null;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+      nextIndex = (index + 1) % cockpitViews.length;
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+      nextIndex = (index - 1 + cockpitViews.length) % cockpitViews.length;
+    } else if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = cockpitViews.length - 1;
+    }
+    if (nextIndex !== null) {
+      event.preventDefault();
+      setSelectedViewId(cockpitViews[nextIndex].id);
+      const nextBtn = document.getElementById(`${baseId}-tab-${cockpitViews[nextIndex].id}`);
+      nextBtn?.focus();
+    }
+  };
+
   return (
-    <figure className="home-cockpit" aria-label="Metamorphosys AI Cockpit">
+    <figure className="home-cockpit" aria-label="Meta-Morphosys Platform Workspace">
       <div className="home-cockpit-sidebar" aria-hidden={!interactive || undefined}>
-        <strong>Metamorphosys</strong>
-        <ul>
-          {cockpitViews.map((view) => {
-            const Icon = view.icon;
-            const selected = view.id === currentView.id;
-            return (
-              <li key={view.id} data-selected={selected}>
-                {interactive ? (
-                  <button
-                    type="button"
-                    onClick={() => setSelectedViewId(view.id)}
-                    className="meta-cockpit-tab"
-                    aria-pressed={selected}
-                  >
-                    <Icon size={16} aria-hidden="true" />
-                    <span>{view.label}</span>
-                  </button>
-                ) : (
-                  <>
-                    <Icon size={16} />
-                    {view.label}
-                  </>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+        <strong>Meta-Morphosys</strong>
+        {interactive ? (
+          <div role="tablist" aria-label="Meta-Morphosys workspace concepts" className="home-cockpit-tablist">
+            {cockpitViews.map((view, index) => {
+              const Icon = view.icon;
+              const selected = view.id === currentView.id;
+              return (
+                <button
+                  key={view.id}
+                  id={`${baseId}-tab-${view.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => setSelectedViewId(view.id)}
+                  onKeyDown={(e) => handleKeyDown(e, index)}
+                  className="meta-cockpit-tab"
+                >
+                  <Icon size={16} aria-hidden="true" />
+                  <span>{view.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <ul>
+            {cockpitViews.map((view) => {
+              const Icon = view.icon;
+              const selected = view.id === currentView.id;
+              return (
+                <li key={view.id} data-selected={selected}>
+                  <Icon size={16} />
+                  {view.label}
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </div>
 
-      <div className="home-cockpit-main" key={interactive ? currentView.id : 'static'}>
+      <div
+        className="home-cockpit-main"
+        key={interactive ? currentView.id : 'static'}
+        role={interactive ? 'tabpanel' : undefined}
+        aria-labelledby={interactive ? `${baseId}-tab-${currentView.id}` : undefined}
+      >
         <strong className="home-cockpit-heading">{currentView.heading}</strong>
         <dl className="home-cockpit-capabilities">
           {currentView.highlights.map(({ title, summary }) => (

@@ -1,88 +1,155 @@
 import React from 'react';
-import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Briefcase,
+  CheckCircle2,
+  Compass,
+  FolderKanban,
+  Layers,
+  MessageSquare,
+  Sparkles,
+  Users,
+  Wallet,
+} from 'lucide-react';
+import AiSaasHero from '@/components/ui/ai-saas-workflow-hero';
+import CausticMistCanvas from '../common/CausticMistCanvas';
 import CockpitPreview from '../common/CockpitPreview';
+import MetaCoreVisual from '../common/MetaCoreVisual';
+import MetamorphosysShowcase from '../common/MetamorphosysShowcase';
 import PageBreadcrumb from '../common/PageBreadcrumb';
-import metamorphosysScreenshot from '../../assets/metamorphosys-preview.webp';
+import SpotlightComparisonTable from '../common/SpotlightComparisonTable';
 import {
   METAMORPHOSYS_WEBSITE_URL,
+  TRANSFORMATION_ROADMAP,
+  WHY_BUSINESSES_NEED_IT,
   cockpitPillars,
   platformCapabilities,
 } from '../../data/metamorphosys';
 
+const METAMORPHOSYS_WORKFLOW_NODES = [
+  {
+    id: 'information',
+    title: '01 Information',
+    iconName: 'automation',
+    metric: 'Customers, projects & finances',
+    description: 'Brings daily business information together in one connected place.',
+  },
+  {
+    id: 'growth',
+    title: '04 Growth',
+    iconName: 'scalability',
+    metric: 'Run on Autopilot',
+    description: 'Frees founders and small teams from manual busywork so operations can scale.',
+  },
+  {
+    id: 'action',
+    title: '03 Action',
+    iconName: 'flexibility',
+    metric: 'Coordinated workflows',
+    description: 'Turns understanding into practical tasks without constant micromanagement.',
+  },
+  {
+    id: 'intelligence',
+    title: '02 Intelligence',
+    iconName: 'realtime',
+    metric: 'Living Understanding',
+    description: 'Understands how your business works beyond static dashboards.',
+  },
+];
+
+const METAMORPHOSYS_ECOSYSTEM_LOGOS = [
+  { name: 'Customers', symbol: <Users className="h-4 w-4" aria-hidden="true" /> },
+  { name: 'Team', symbol: <Briefcase className="h-4 w-4" aria-hidden="true" /> },
+  { name: 'Projects', symbol: <FolderKanban className="h-4 w-4" aria-hidden="true" /> },
+  { name: 'Finances', symbol: <Wallet className="h-4 w-4" aria-hidden="true" /> },
+  { name: 'Communication', symbol: <MessageSquare className="h-4 w-4" aria-hidden="true" /> },
+  { name: 'Operations', symbol: <Compass className="h-4 w-4" aria-hidden="true" /> },
+  { name: 'Nucleus', symbol: <Layers className="h-4 w-4" aria-hidden="true" /> },
+  { name: 'ZEN Mode', symbol: <Sparkles className="h-4 w-4" aria-hidden="true" /> },
+];
+
 export default function MetamorphosysPage({ onBackHome, onRequestDemo }) {
   return (
     <main className="site-main meta-page-main" tabIndex={-1}>
-      <section className="site-section home-inner meta-page-hero" aria-labelledby="meta-page-title">
+      <div className="site-section home-inner pb-0 pt-6">
         <PageBreadcrumb sectionId="products" onBackHome={onBackHome} />
+      </div>
 
-        <div className="home-flagship meta-page-hero-card">
-          <div className="home-flagship-copy">
-            <h1 id="meta-page-title" className="meta-page-title">
-              Metamorphosys
-            </h1>
-            <p className="home-product-subtitle">
-              The AI-Native Business Operating Platform
-            </p>
-            <p>
-              Metamorphosys by The Guardian Corp is a unified workspace bringing organizational visibility and META
-              Cockpit operational control into one intelligent dashboard. Instead of scattering strategy across
-              disconnected tools, your leadership team gains a live operational twin that continuously observes,
-              prioritizes, and guides execution.
-            </p>
+      {/* Authentic Meta-Morphosys Operating Platform Hero */}
+      <AiSaasHero
+        navigation={null}
+        badge={{ text: 'The AI-Native Business Operating Platform ' }}
+        headline={{
+          line1: 'Meta-Morphosys:',
+          line2: 'run your business',
+          highlight: 'on Autopilot.',
+        }}
+        subheadline="Your business should not depend on you managing every single activity manually. Meta-Morphosys brings daily information together and builds a Living Understanding of what needs to happen next."
+        primaryAction={{
+          label: 'Open MetaMorphosys',
+          href: METAMORPHOSYS_WEBSITE_URL,
+          target: '_blank',
+          rel: 'noopener noreferrer',
+        }}
+        secondaryAction={{
+          label: 'Request Demo',
+          href: '/#contact',
+          onClick: (event) => onRequestDemo?.('contact', event),
+        }}
+        workflow={{ nodes: METAMORPHOSYS_WORKFLOW_NODES }}
+        customVisual={<MetaCoreVisual />}
+        socialProof={{
+          kicker: 'DAILY BUSINESS ACTIVITIES CONNECTED IN ONE SYSTEM',
+          logos: METAMORPHOSYS_ECOSYSTEM_LOGOS,
+        }}
+      />
 
-            <ul className="home-product-capabilities">
-              {platformCapabilities.map(({ title }) => (
-                <li key={title}>{title}</li>
-              ))}
-            </ul>
+      {/* Interactive 4-Stage Explanation: Information -> Intelligence -> Action -> Growth */}
+      <MetamorphosysShowcase />
 
-            <div className="home-flagship-actions">
-              <a
-                href={METAMORPHOSYS_WEBSITE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="site-button"
-              >
-                Open MetaMorphosys
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-              <a
-                href="/#contact"
-                onClick={(event) => onRequestDemo?.('contact', event)}
-                className="site-button site-button--outline"
-              >
-                Request Demo
-              </a>
-            </div>
-          </div>
-
-          <div className="meta-screenshot-stage meta-screenshot-stage--page">
-            <figure className="meta-screenshot-figure">
-              <img
-                src={metamorphosysScreenshot}
-                width={1024}
-                height={505}
-                alt="Metamorphosys application dashboard showing Nucleus, Early Prophase, Sync Rate, Recent Discovery, and Intelligence Budget"
-              />
-              <figcaption>Metamorphosys platform, Nucleus view</figcaption>
-            </figure>
-          </div>
+      {/* Why Businesses Need It + Traditional Software vs. Meta-Morphosys Comparison */}
+      <section className="site-section home-inner meta-page-pillars" aria-labelledby="meta-difference-title">
+        <div className="meta-section-header">
+          <h2 id="meta-difference-title">What Makes Meta-Morphosys Different</h2>
+          <p>
+            Traditional business software stores records and waits for instructions. Meta-Morphosys creates a connected
+            understanding of your business so daily operations move forward cleanly.
+          </p>
         </div>
+
+        <div className="meta-why-grid" aria-label="Why growing businesses need Meta-Morphosys">
+          {WHY_BUSINESSES_NEED_IT.map(({ step, icon: Icon, title, body }) => (
+            <article key={step} className="meta-why-card">
+              <div className="meta-why-head">
+                <Icon className="home-line-icon" strokeWidth={1.6} aria-hidden="true" />
+                <span className="num text-xs font-bold text-accent">{step}</span>
+              </div>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </article>
+          ))}
+        </div>
+
+        <SpotlightComparisonTable />
       </section>
 
+      {/* Core Platform Concepts: Nucleus, ZEN Mode, Living Understanding, Autopilot */}
       <section className="site-section home-inner meta-page-pillars" aria-labelledby="meta-pillars-title">
         <div className="meta-section-header">
-          <h2 id="meta-pillars-title">Three Pillars of Operational Clarity</h2>
+          <h2 id="meta-pillars-title">Inside Meta-Morphosys</h2>
           <p>
-            From indexing every system in your organization to ranking daily executive actions, Metamorphosys bridges
-            strategy and day-to-day execution.
+            Designed for clarity rather than overwhelming complexity, uniting key product concepts that keep lean 1 or 2
+            person teams and growing companies in control.
           </p>
         </div>
 
         <div className="home-pillar-grid">
-          {cockpitPillars.map(({ icon: Icon, title, subtitle, body }) => (
+          {cockpitPillars.map(({ step, icon: Icon, title, subtitle, body }) => (
             <article key={title} className="home-pillar">
-              <Icon className="home-line-icon" strokeWidth={1.5} aria-hidden="true" />
+              <div className="flex flex-col items-center gap-1">
+                <Icon className="home-line-icon" strokeWidth={1.5} aria-hidden="true" />
+                <span className="num text-[11px] font-bold text-accent">{step}</span>
+              </div>
               <div>
                 <h3>{title}</h3>
                 <p className="home-pillar-label">{subtitle}</p>
@@ -93,66 +160,93 @@ export default function MetamorphosysPage({ onBackHome, onRequestDemo }) {
         </div>
       </section>
 
+      {/* Interactive Workspace Stage Explorer */}
       <section className="site-section home-inner meta-page-capabilities" aria-labelledby="meta-workspace-title">
         <div className="meta-section-header">
-          <h2 id="meta-workspace-title">Interactive Capability Explorer</h2>
+          <h2 id="meta-workspace-title">Explore the Meta-Morphosys Workspace</h2>
           <p>
-            Switch between Overview, Workflows, Signals, and Next actions to inspect how Metamorphosys organizes
-            enterprise intelligence.
+            Select Nucleus or step through Early Prophase, Prophase, Metaphase, Anaphase, and Telophase to see how
+            operations evolve across every stage.
           </p>
         </div>
 
-        <CockpitPreview interactive caption="Interactive capability breakdown" />
+        <CockpitPreview interactive caption="Nucleus & Transformation Stages" />
       </section>
 
+      {/* Transformation Cadence & Approachable Capabilities */}
       <section className="site-section home-inner meta-page-capabilities" aria-labelledby="meta-cap-title">
         <div className="meta-section-header">
-          <h2 id="meta-cap-title">Built for Mission-Critical Execution</h2>
+          <h2 id="meta-cap-title">Transformation Architecture &amp; Everyday Clarity</h2>
           <p>
-            Engineered by The Guardian Tech and informed by international PMO leadership across India, the UAE, and
-            Europe.
+            Structured around biological metamorphosis terminology to evolve your business from manual juggling to calm,
+            coordinated operations under The Guardian Corp.
           </p>
         </div>
 
-        <div className="meta-cap-grid">
-          {platformCapabilities.map(({ title, description }) => (
-            <article key={title} className="meta-cap-card">
-              <div className="meta-cap-head">
-                <CheckCircle2 size={18} className="text-accent shrink-0" aria-hidden="true" />
-                <h3>{title}</h3>
-              </div>
-              <p>{description}</p>
+        <div className="meta-roadmap-grid" aria-label="Transformation cadence stages">
+          {TRANSFORMATION_ROADMAP.map(({ phase, focus, note }, idx) => (
+            <article key={phase} className="meta-roadmap-card">
+              <span className="num text-xs font-bold text-accent">0{idx + 1} · {phase}</span>
+              <h3>{focus}</h3>
+              <p>{note}</p>
             </article>
+          ))}
+        </div>
+
+        <div className="vertex-marquee-stack mt-8" aria-label="Meta-Morphosys core strengths">
+          {[platformCapabilities.slice(0, 3), platformCapabilities.slice(3, 6)].map((rowItems, rowIndex) => (
+            <div key={rowIndex} className="vertex-marquee-row">
+              <div className={`vertex-marquee-track ${rowIndex === 1 ? 'is-reverse' : ''}`}>
+                {[false, true].map((isClone) => (
+                  <React.Fragment key={isClone ? 'clone' : 'primary'}>
+                    {rowItems.map(({ title, description }) => (
+                      <article
+                        key={`${title}-${isClone ? 'c' : 'p'}`}
+                        aria-hidden={isClone || undefined}
+                        className={`meta-cap-card vertex-marquee-card ${isClone ? 'is-clone' : ''}`}
+                      >
+                        <div className="meta-cap-head">
+                          <CheckCircle2 size={18} className="text-accent shrink-0" aria-hidden="true" />
+                          {isClone ? <span className="meta-cap-title">{title}</span> : <h3>{title}</h3>}
+                        </div>
+                        <p>{description}</p>
+                      </article>
+                    ))}
+                  </React.Fragment>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </section>
 
+      {/* Bigger Vision Closing CTA */}
       <section className="site-section home-inner meta-page-cta" aria-labelledby="meta-cta-title">
         <div className="meta-cta-banner">
-          <div>
-            <h2 id="meta-cta-title">Ready to Experience the META Cockpit?</h2>
-            <p>
-              Visit the official Metamorphosys website to explore live operational workflows or schedule a tailored
-              walkthrough with our team.
+          <CausticMistCanvas />
+          <div className="meta-cta-content">
+            <h2 id="meta-cta-title">Your Business Should Not Depend on Managing Every Activity Manually.</h2>
+            <p className="meta-cta-sub">
+              Run your business on Autopilot.
             </p>
-          </div>
-          <div className="home-flagship-actions">
-            <a
-              href={METAMORPHOSYS_WEBSITE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="site-button meta-cta-primary whitespace-nowrap"
-            >
-              Visit Metamorphosys Website
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-            <a
-              href="/#contact"
-              onClick={(event) => onRequestDemo?.('contact', event)}
-              className="site-button meta-cta-secondary"
-            >
-              Request Demo
-            </a>
+            <div className="home-flagship-actions meta-cta-actions">
+              <a
+                href={METAMORPHOSYS_WEBSITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="site-button site-button--dots meta-cta-primary whitespace-nowrap"
+              >
+                Visit Metamorphosys Website
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+              <a
+                href="/#contact"
+                onClick={(event) => onRequestDemo?.('contact', event)}
+                className="site-button meta-cta-secondary"
+              >
+                Request Demo
+              </a>
+            </div>
           </div>
         </div>
       </section>

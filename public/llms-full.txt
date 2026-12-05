@@ -53,7 +53,7 @@ The Guardian Group LLC (also known as The Guardian Corp) is an international tec
 ---
 
 ## 3. Flagship Platform: Metamorphosys (Dedicated URL: https://theguardiancorp.com/products/)
-Metamorphosys by The Guardian Corp is a unified workspace bringing organizational visibility and META Cockpit operational control into one intelligent dashboard.
+Metamorphosys by The Guardian Corp is a unified workspace bringing organizational visibility and unified operational control into one intelligent dashboard.
 
 ### Core Pillars
 1. **Knows (Living Inventory)**: Living inventory of everything an organization is composed of, bringing fragmented tools and silos into a single source of operational truth.

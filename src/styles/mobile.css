@@ -20,7 +20,7 @@
     align-items: center;
     gap: 0.65rem;
     padding: 0.5rem var(--site-gutter);
-    background: var(--color-surface);
+    background: transparent;
   }
 
   .site-menu-backdrop {
@@ -110,19 +110,9 @@
     width: 100%;
     min-height: 2.75rem;
     justify-content: center;
-    border-radius: 0.625rem;
-    background: var(--color-ink);
-    border: 1px solid var(--color-ink);
-    color: var(--color-paper);
     font-size: 0.9375rem;
     font-weight: 600;
     white-space: nowrap;
-  }
-
-  .site-nav-cta:hover {
-    background: var(--color-accent);
-    border-color: var(--color-accent);
-    color: var(--color-accent-ink);
   }
 
   @keyframes mobileBackdropIn {

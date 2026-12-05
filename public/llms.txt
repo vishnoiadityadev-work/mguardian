@@ -7,7 +7,7 @@ The Guardian Group LLC (operating as The Guardian Corp) is a premier technology 
 ## Core Navigation & Dedicated Pages
 - [Home](https://theguardiancorp.com/): Executive overview, company mission, interactive 3D platform, and capabilities.
 - [Services](https://theguardiancorp.com/services/): Business Consultation & Assessment, Project Management (PMO), IT Services, and Project Finance.
-- [Products](https://theguardiancorp.com/products/): Metamorphosys AI-Native Enterprise Business Operating Platform and META Cockpit.
+- [Products](https://theguardiancorp.com/products/): Metamorphosys AI-Native Enterprise Business Operating Platform.
 - [About Us](https://theguardiancorp.com/about/): Leadership vision, operational standards across India & UAE, and foundational commitments.
 - [Careers](https://theguardiancorp.com/careers/): Open roles, culture, global benefits, and leadership opportunities.
 - [Contact Us](https://theguardiancorp.com/contact/): Demo requests, executive consultation, and direct contact channels for UAE and India headquarters.

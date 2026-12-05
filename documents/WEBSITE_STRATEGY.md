@@ -1,18 +1,30 @@
 # The Guardian Group LLC & Metamorphosys: Website Strategy Playbook
 
-Framework synthesis applied from `wondelai/skills`: `improve-website`, `storybrand-messaging`, `obviously-awesome`, `cro-methodology`, `influence-psychology`, `made-to-stick`, `ux-heuristics`, and `design-everyday-things`.
+Framework synthesis applied from `wondelai/skills` (`improve-website`, `storybrand-messaging`, `obviously-awesome`, `cro-methodology`, `influence-psychology`, `made-to-stick`, `ux-heuristics`, `design-everyday-things`) and Joel Parker Henderson’s **UI/UX Design Guide** (*North Star, Task Analysis, Cognitive Load, Tesler’s Law, Gibson’s Affordances, Progressive Disclosure, Cross-Cultural Communication, and Strategic Balanced Scorecard*).
 
 ---
 
-## 1. Executive Baseline & Diagnostic Scores
+## 1. Executive Baseline & Implemented Upgrades
 
-| Framework | Baseline Score | Core Gaps Identified | Implemented Upgrade |
-|---|---|---|---|
-| **StoryBrand Messaging (`storybrand-messaging`)** | 5 / 10 | Hero and story copy led with "We" claims instead of naming the customer's external, internal, and philosophical problems; no explicit 3-step onboarding plan or failure stakes visible above conversion points. | Added clear problem-to-outcome framing in `#home`, a 3-step expectation plan ahead of contact capture, and direct vs. transitional CTA hierarchy. |
-| **Product Positioning (`obviously-awesome`)** | 6 / 10 | Metamorphosys and advisory services were described in feature nouns without explicit contrast against competitive alternatives (disconnected spreadsheets, siloed ERP/ticketing tools, fragmented consultants). | Added explicit "vs. disconnected tools & fragmented vendors" positioning context in `#services` and `#products`, linking PMO execution + software into one category narrative. |
-| **Made to Stick (`made-to-stick`)** | 6 / 10 | Key facts were abstract; concrete multi-country execution proof (UAE, India, Germany, Latvia, UK) and C-suite quotes were hidden on secondary pages rather than reinforcing homepage sections. | Surfaced verified regional delivery footprints and C-suite testimonials directly on `/` near buyer decision points. |
-| **Conversion Optimization (`cro-methodology`)** | 5 / 10 | High-friction 3-step client capture form (asking for company tax IDs and document upload) lacked upfront privacy expectation setting, alternative direct-call/email paths on `/` left buyers who prefer phone contact searching the footer, and proof sat off-page. | Placed direct UAE/India executive contact lines, confidential review expectations, and 3-step turnaround clarity immediately beside `ClientCaptureForm`. |
-| **Influence Psychology (`influence-psychology`)** | 5 / 10 | Authority (executive team, cross-border delivery) and Social Proof (client testimonials) were detached from conversion CTAs. | Layered ethical Authority + Social Proof + Commitment/Consistency directly alongside service, product, and contact sections. |
+| Strategy Principle | Gap Addressed | Implemented Upgrade |
+|---|---|---|
+| **North Star CTA & Pareto 80/20** | Multi-button rows in every section competed equally for user attention. | Standardized primary actions (`Start Conversation`, `Partner With Us`, `Apply / Send CV`) to route toward conversion while keeping secondary links outline/quiet (`Explore Services Page`, quiet anchor links). |
+| **Visitor Decision Tree (`#services`)** | First-time buyers saw identical service text before knowing which track fit their situation. | Added a 3-way engagement router at the top of `#services` (`Launch in UAE or India`, `PMO, Software & ERP`, `AI Operating Cockpit`). |
+| **Cognitive Load & Progressive Disclosure (`#home`)** | Four dense pledge paragraphs appeared above concrete problem/solution cards under `"Who we are"`. | Promoted the 3 scannable execution definitions above an accessible `"Our delivery commitment"` accordion (`<details>`). |
+| **Perceptible Affordances (`#products`)** | The clickable Metamorphosys showcase lacked a clear interactive visual cue. | Added an explicit `Explore platform →` cue with hover elevation and border highlight on `.meta-screenshot-stage`. |
+| **Wizard Friction & Regional Cues (`#contact`)** | Demo form showed a flat `≈ 4 min` badge without explaining per-step scope or regional calling windows. | Added realistic step time cues (`≈ 1 min`, `≈ 2 min`, `≈ 1 min`), encrypted NDA upload context, a `"Prefer a 60-second direct start?"` callout, and `GST` / `IST` timezone hours next to Dubai and Pune desks. |
+| **Information Architecture (`/about` vs `/`)** | Client testimonials and full organization bios bloated the homepage scroll height. | Consolidated client testimonials exclusively on `/about` and trimmed About descriptions across `#about` and `/about`. |
+
+---
+
+## 2. Strategic Balanced Scorecard (SBS) & North Star Metrics
+
+- **Website North Star Metric:** *Qualified Leadership Conversations Initiated* (completed demo requests + direct UAE/India executive `tel:` / `mailto:` starts).
+- **Four Balanced Scorecard Perspectives:**
+  1. **Customer:** Task completion rate across `#home` -> `#contact`, zero scroll/layout friction (`0` mobile overflow, `200%` text-zoom safe).
+  2. **Conversion / Funnel:** Step 1 -> Step 3 wizard progression vs. direct executive desk initiation.
+  3. **Product & Brand Trust:** `/metamorphosys` platform drill-throughs and `/about` social proof engagement.
+  4. **Engineering & Quality:** `<= 125 KiB` initial gzipped JS budget, `43/43` automated tests, and `0 FAIL / 0 REFLEX` Hallmark audit.
 
 ---
 

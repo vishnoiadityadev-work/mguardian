@@ -1,9 +1,22 @@
-import React, { useLayoutEffect, useRef } from 'react';
+import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { deliveryImpact, homepageCoreServices } from '../../data/services';
+import { homepageCoreServices } from '../../data/services';
+
+const PRACTICE_TABS = [
+  { id: 'all', label: 'All Practices (4)' },
+  { id: 'advisory', label: 'Advisory & Capital', ids: ['consultation', 'project-finance'] },
+  { id: 'delivery', label: 'PMO & Systems', ids: ['project-management', 'it-services'] },
+];
 
 export default function ServicesUI({ onOpenServices }) {
   const gridRef = useRef(null);
+  const [activeTab, setActiveTab] = useState('all');
+
+  const visibleServices = useMemo(() => {
+    const tab = PRACTICE_TABS.find((item) => item.id === activeTab);
+    if (!tab?.ids) return homepageCoreServices;
+    return homepageCoreServices.filter((service) => tab.ids.includes(service.id));
+  }, [activeTab]);
 
   useLayoutEffect(() => {
     const grid = gridRef.current;
@@ -54,21 +67,43 @@ export default function ServicesUI({ onOpenServices }) {
       observer?.disconnect();
       window.removeEventListener('resize', handleResize);
     };
-  }, []);
+  }, [activeTab]);
 
   return (
     <section id="services" className="site-section home-inner" aria-labelledby="services-title" tabIndex={-1}>
       <div className="home-services">
-        <div className="home-services-intro">
-          <h2 id="services-title">Our Core Services</h2>
-          <p>
-            We translate strategy into results across three interdependent domains: Project Management, Consulting, and
-            Technology.
-          </p>
+        <div className="home-services-intro flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div>
+            <h2 id="services-title">Our Core Services</h2>
+            <p>
+              Measurable execution across <strong className="text-ink">3 core domains:</strong> Project Management,
+              Consulting, and Technology.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter core service practices">
+            {PRACTICE_TABS.map((tab) => {
+              const active = tab.id === activeTab;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`px-3.5 py-2 text-xs font-medium rounded-sm border transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-brand-accent border-accent text-accent-ink'
+                      : 'bg-surface border-rule text-ink-2 hover:border-accent-edge'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <div className="home-service-grid" ref={gridRef}>
-          {homepageCoreServices.map(({ icon: Icon, title, detail, detailTitle, capabilities, href }) => (
+          {visibleServices.map(({ icon: Icon, title, detail, detailTitle, capabilities, href }) => (
             <article key={title} className="home-service">
               <Icon className="home-line-icon" strokeWidth={1.5} aria-hidden="true" />
               <div>
@@ -93,29 +128,20 @@ export default function ServicesUI({ onOpenServices }) {
           ))}
         </div>
 
-        <dl
-          aria-label="Cross-border delivery record"
-          className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8 pt-6 border-t border-rule text-sm"
-        >
-          {deliveryImpact.slice(0, 3).map((item) => (
-            <div key={item.step}>
-              <dt className="font-bold text-ink mb-1">
-                {item.title} ({item.timeframe.replace('–', ' to ')})
-              </dt>
-              <dd className="text-muted leading-relaxed">
-                {item.summary.replace('—', ': ').replace('mission-critical', 'core enterprise')}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <p className="text-xs font-medium text-muted pt-6 mt-8 border-t border-rule">
+          <strong className="text-ink">Unified Execution Architecture:</strong> Advisory, PMO, technology, and finance
+          aligned under 1 accountable team.
+        </p>
 
         <div className="home-services-actions">
-          <a href="/services" onClick={onOpenServices} className="site-button">
-            Explore Services Page
+          <a href="#contact" className="site-button">
+            Start Conversation
             <ArrowRight size={16} aria-hidden="true" />
           </a>
-          <a href="#products" className="site-button site-button--outline">Explore Products</a>
-          <a href="#contact" className="site-button site-button--outline">Start Conversation</a>
+          <a href="/services" onClick={onOpenServices} className="site-button site-button--outline">
+            Explore Services Page
+          </a>
+          <a href="#products" className="site-link-quiet">Explore Products</a>
         </div>
       </div>
     </section>

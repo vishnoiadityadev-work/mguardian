@@ -26,8 +26,8 @@ test('Services and Metamorphosys each have one presentation in the page', () => 
     .map(([, title]) => title.replace(/<[^>]*>/g, '').replaceAll('&amp;', '&').replace(/\s+/g, ' ').trim());
   assert.equal(headings.filter((title) => title === 'Project Management').length, 1,
     'Project Management is repeated in the home and service views');
-  assert.equal(headings.filter((title) => title === 'Metamorphosys').length, 1,
-    'Metamorphosys must have a single product section');
+  assert.equal(headings.filter((title) => title === 'Meta-Morphosys').length, 1,
+    'Meta-Morphosys must have a single product section');
   for (const title of ['Our Core Services', 'Business Consultation & Assessment', 'IT Services', 'Project Finance']) {
     assert.equal(headings.filter((heading) => heading === title).length, 1);
   }

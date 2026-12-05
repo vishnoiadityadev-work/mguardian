@@ -17,40 +17,120 @@
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --color-paper: oklch(97.1% 0.005 265);
-  --color-paper-2: oklch(94.6% 0.008 265);
-  --color-paper-3: oklch(91.5% 0.011 265);
-  --color-surface: oklch(99.2% 0.004 265);
-  --color-ink: oklch(16.5% 0.022 282);
-  --color-ink-2: oklch(30% 0.018 282);
-  --color-muted: oklch(44% 0.016 282);
-  --color-rule: oklch(85% 0.012 272);
-  --color-rule-2: oklch(68% 0.02 276);
-  --color-accent: oklch(38% 0.165 292);
-  --color-accent-ink: oklch(98.5% 0.005 265);
-  --color-accent-wash: oklch(94.8% 0.022 292);
-  --color-accent-edge: oklch(84% 0.045 292);
-  --color-focus: oklch(44% 0.19 292);
-  --color-error: oklch(50% 0.19 27);
-  --color-success: oklch(45% 0.12 152);
-  --color-teal: oklch(44% 0.095 198);
+  --color-paper: #121212;
+  --color-paper-2: #191919;
+  --color-paper-3: #212121;
+  --color-surface: #191919;
+  --color-ink: #ebebeb;
+  --color-ink-2: #d4d4d4;
+  --color-muted: #9b9b9b;
+  --color-rule: #242424;
+  --color-rule-2: #343434;
+  --color-accent: #60a5fa;
+  --color-accent-fill: #2563eb;
+  --color-accent-ink: #f8fafc;
+  --color-accent-wash: rgba(37, 99, 235, 0.14);
+  --color-accent-edge: rgba(59, 130, 246, 0.42);
+  --color-focus: #60a5fa;
+  --color-error: #f87171;
+  --color-success: #34d399;
+  --color-teal: #38bdf8;
+  --color-btn-bg: #fafafa;
+  --color-btn-ink: #171717;
+  --color-hatch: rgba(255, 255, 255, 0.045);
 
-  --color-ink-band: oklch(16% 0.024 282);
-  --color-ink-band-2: oklch(23% 0.028 288);
-  --color-ink-band-ink: oklch(97% 0.005 265);
-  --color-ink-band-muted: oklch(78% 0.014 275);
-  --color-ink-band-rule: oklch(100% 0 0 / 0.14);
+  --color-footer-bg: #08090c;
+  --color-footer-ink: #a1a1a6;
+  --color-footer-cta-bg: #f8fafc;
+  --color-footer-cta-hover: #e5e7eb;
+  --color-footer-cta-ink: #111827;
+
+  --color-cta-top: oklch(0.49 0.21 260);
+  --color-cta-bottom: oklch(0.55 0.2 250);
+  --color-cta-top-hover: oklch(0.53 0.21 258);
+  --color-cta-bottom-hover: oklch(0.61 0.19 245);
+  --color-cta-glow: color-mix(in oklab, var(--color-teal) 54%, transparent);
+  --color-cta-glow-hover: color-mix(in oklab, var(--color-teal) 78%, transparent);
+  --color-cta-border: color-mix(in oklab, var(--color-ink-band-ink) 32%, var(--color-accent));
+  --color-cta-ink: oklch(0.985 0.004 250);
+  --color-cta-dot: color-mix(in oklab, var(--color-cta-ink) 62%, transparent);
+  --color-cta-dot-soft: color-mix(in oklab, var(--color-teal) 48%, transparent);
+  --shadow-cta:
+    inset 0 1px 0 color-mix(in oklab, var(--color-cta-ink) 32%, transparent),
+    0 8px 22px -6px color-mix(in oklab, var(--color-accent-fill) 58%, transparent);
+  --shadow-cta-hover:
+    inset 0 1px 0 color-mix(in oklab, var(--color-cta-ink) 48%, transparent),
+    0 12px 30px -4px color-mix(in oklab, var(--color-teal) 52%, transparent),
+    0 0 0 1px var(--color-cta-border);
+
+  /* shadcn semantic utility tokens synced with Vertex Obsidian Dark */
+  --color-background: #121212;
+  --color-foreground: #ebebeb;
+  --color-card: #191919;
+  --color-card-foreground: #ebebeb;
+  --color-primary: #2563eb;
+  --color-primary-foreground: #f8fafc;
+  --color-muted-foreground: #9b9b9b;
+  --color-border: #242424;
+
+  --color-ink-band: #09090b;
+  --color-ink-band-2: #171717;
+  --color-ink-band-ink: #fafafa;
+  --color-ink-band-muted: #9b9b9b;
+  --color-ink-band-rule: #262626;
 
   --font-display: "Castoro", ui-serif, Georgia, serif;
   --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: var(--font-body);
 
-  --radius-card: 16px;
-  --radius-sm: 10px;
+  --radius-card: 12px;
+  --radius-sm: 6px;
   --radius-pill: 999px;
-  --shadow-card: 0 2px 8px oklch(17% 0.022 282 / 0.05);
-  --shadow-elevated: 0 12px 28px -8px oklch(17% 0.022 282 / 0.10);
-  --tracking-display: -0.02em;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-elevated: 0 14px 32px -10px rgba(0, 0, 0, 0.55);
+  --tracking-display: -0.025em;
+}
+
+html.light {
+  --color-paper: #fcfcfd;
+  --color-paper-2: #fafafa;
+  --color-paper-3: #f3f4f6;
+  --color-surface: #fcfcfd;
+  --color-ink: #171717;
+  --color-ink-2: #404040;
+  --color-muted: #737373;
+  --color-rule: #e6e6e6;
+  --color-rule-2: #d4d4d4;
+  --color-accent: #2563eb;
+  --color-accent-fill: #2563eb;
+  --color-accent-ink: #f8fafc;
+  --color-accent-wash: #eff6ff;
+  --color-accent-edge: #bfdbfe;
+  --color-focus: #2563eb;
+  --color-error: #dc2626;
+  --color-success: #059669;
+  --color-teal: #0284c7;
+  --color-btn-bg: #171717;
+  --color-btn-ink: #f8fafc;
+  --color-hatch: rgba(0, 0, 0, 0.04);
+
+  --color-background: #fcfcfd;
+  --color-foreground: #171717;
+  --color-card: #fcfcfd;
+  --color-card-foreground: #171717;
+  --color-primary: #2563eb;
+  --color-primary-foreground: #f8fafc;
+  --color-muted-foreground: #737373;
+  --color-border: #e6e6e6;
+
+  --color-ink-band: #141414;
+  --color-ink-band-2: #222222;
+  --color-ink-band-ink: #fafafa;
+  --color-ink-band-muted: #a1a1a1;
+  --color-ink-band-rule: #2e2e2e;
+
+  --shadow-card: 0 2px 8px rgba(17, 17, 17, 0.05);
+  --shadow-elevated: 0 12px 28px -8px rgba(17, 17, 17, 0.12);
 }
 
 :root {
@@ -91,8 +171,8 @@
   --rule-hair: 1px;
   --display-weight: 400;
 
-  --color-header-bg: color-mix(in oklab, var(--color-surface) 92%, transparent);
-  --color-backdrop: oklch(16% 0.024 282 / 0.45);
+  --color-header-bg: color-mix(in oklab, var(--color-paper) 86%, transparent);
+  --color-backdrop: rgba(0, 0, 0, 0.65);
   --color-focus-ring: color-mix(in oklab, var(--color-focus) 24%, transparent);
   --color-accent-tint: color-mix(in oklab, var(--color-accent) 10%, transparent);
   --color-accent-tint-strong: color-mix(in oklab, var(--color-accent) 16%, transparent);

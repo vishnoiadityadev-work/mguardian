@@ -55,20 +55,23 @@ const STEPS = [
   {
     short: 'You',
     eyebrow: 'Step 1 of 3',
+    estimate: '≈ 1 min',
     title: 'Let’s start with you',
-    copy: 'Tell us who we’ll be speaking with and how best to reach you.',
+    copy: 'Tell us who we’ll be speaking with—or call our Dubai/Pune desk directly for an immediate conversation.',
   },
   {
     short: 'Company',
     eyebrow: 'Step 2 of 3',
+    estimate: '≈ 2 min',
     title: 'Your business at a glance',
-    copy: 'A little context helps us make your demonstration genuinely relevant.',
+    copy: 'Used once to tailor your walkthrough and prepare NDA-ready scoping.',
   },
   {
     short: 'Verify',
     eyebrow: 'Step 3 of 3',
+    estimate: '≈ 1 min',
     title: 'Secure verification',
-    copy: 'Complete a quick identity check so we can prepare your onboarding securely.',
+    copy: 'Complete one-time onboarding verification so our principals can share protected environment access.',
   },
 ];
 
@@ -374,7 +377,7 @@ export default function ClientCaptureForm() {
                 <h2 tabIndex="-1" ref={headingRef}>{step.title}</h2>
                 <p>{step.copy}</p>
               </div>
-              <span className="mt-time num">{step.eyebrow}, ≈ 4 min</span>
+              <span className="mt-time num">{step.eyebrow} · {step.estimate}</span>
             </div>
 
             <ol
@@ -612,6 +615,7 @@ export default function ClientCaptureForm() {
                       id="idDocument"
                       name="idDocument"
                       aria-labelledby="idDocument-label"
+                      aria-describedby="idDocument-help"
                       accept=".pdf,.doc,.docx,.jpg,.jpeg,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg"
                       onChange={handleDocumentChange}
                       required
@@ -620,7 +624,7 @@ export default function ClientCaptureForm() {
                       <span className="mt-upload__icon">{documentName ? <Check /> : <UploadCloud />}</span>
                       <span className="mt-upload__copy">
                         <strong>{documentName || 'Choose a file to upload'}</strong>
-                        <small>{documentName ? 'Click to replace this file' : 'PDF, DOC, DOCX or JPG · up to the server limit'}</small>
+                        <small id="idDocument-help">{documentName ? 'Click to replace this file' : 'PDF, DOC, DOCX or JPG · encrypted NDA onboarding'}</small>
                       </span>
                       <span className="mt-upload__action">Browse</span>
                     </label>

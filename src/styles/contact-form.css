@@ -176,9 +176,9 @@
 }
 
 .mt-progress li.is-active .mt-progress__marker {
-  border-color: var(--color-accent);
+  border-color: var(--color-accent-fill, var(--color-accent));
   color: var(--color-accent-ink);
-  background: var(--color-accent);
+  background: var(--color-accent-fill, var(--color-accent));
   box-shadow: 0 0 0 3px var(--color-focus-ring);
 }
 
@@ -579,15 +579,27 @@
 }
 
 .mt-primary-button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   min-width: 7.75rem;
-  border: var(--rule-hair) solid var(--color-accent);
-  color: var(--color-accent-ink);
-  background: var(--color-accent);
+  border: var(--rule-hair) solid var(--color-cta-border);
+  border-radius: 0.75rem;
+  color: var(--color-cta-ink);
+  background-color: var(--color-cta-bottom);
+  background-image:
+    radial-gradient(70% 80% at 50% 106%, var(--color-cta-glow), transparent 72%),
+    linear-gradient(180deg, var(--color-cta-top) 0%, var(--color-cta-bottom) 100%);
+  box-shadow: var(--shadow-cta);
 }
 
 .mt-primary-button:hover:not(:disabled) {
-  background: var(--color-focus);
-  border-color: var(--color-focus);
+  background-image:
+    radial-gradient(90% 100% at 50% 102%, var(--color-cta-glow-hover), transparent 74%),
+    linear-gradient(180deg, var(--color-cta-top-hover) 0%, var(--color-cta-bottom-hover) 100%);
+  border-color: var(--color-cta-border);
+  box-shadow: var(--shadow-cta-hover);
+  color: var(--color-cta-ink);
   transform: translate3d(0, -1px, 0);
 }
 
@@ -597,6 +609,8 @@
 
 .mt-primary-button:disabled {
   background: var(--color-paper-3);
+  background-image: none;
+  box-shadow: none;
   border-color: var(--color-rule-2);
   color: var(--color-muted);
   cursor: not-allowed;
@@ -695,8 +709,28 @@
     padding: var(--space-md) var(--space-md) 0;
   }
 
+  .mt-form__heading {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: var(--space-xs);
+  }
+
   .mt-step {
     padding: 0 var(--space-md) var(--space-md);
+  }
+
+  .mt-upload > label {
+    grid-template-columns: 34px 1fr;
+    align-items: start;
+  }
+
+  .mt-upload__copy strong {
+    white-space: normal;
+  }
+
+  .mt-upload__action {
+    grid-column: 2;
+    justify-self: start;
   }
 
   .mt-form__footer {

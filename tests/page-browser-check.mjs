@@ -778,7 +778,7 @@ async function checkWidth(width, height = 760, fontSize, standalone = false) {
     assert.deepEqual(markup.sections, ids);
     assert.equal(markup.logo, 1024);
     assert.ok(markup.heroReady, 'The original fallback must be visible when motion is reduced');
-    for (const title of ['Project Management', 'Metamorphosys', 'Our Core Services']) {
+    for (const title of ['Project Management', 'Meta-Morphosys', 'Our Core Services']) {
       assert.equal(markup.headings.filter((heading) => heading === title).length, 1, title + ' is missing or repeated');
     }
 

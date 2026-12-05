@@ -1,14 +1,22 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import guardianCrest from '../../assets/guardian-crest.png';
 import guardianBanner from '../../assets/guardian-banner.png';
 import { sectionIdFromHash, sectionIdFromPath, sectionLinks } from '../../navigation/sectionHistory.js';
+import { getInitialTheme, setTheme } from '../../services/theme.js';
 
 export default function Navbar({ activePage = 'home', onNavigateSection }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [currentSection, setCurrentSection] = useState('home');
+  const [theme, setThemeState] = useState(getInitialTheme);
   const menuToggle = useRef(null);
   const header = useRef(null);
+
+  const toggleTheme = () => {
+    const next = theme === 'light' ? 'dark' : 'light';
+    setTheme(next);
+    setThemeState(next);
+  };
 
   useEffect(() => {
     const navHeader = header.current;
@@ -165,9 +173,20 @@ export default function Navbar({ activePage = 'home', onNavigateSection }) {
             ))}
           </div>
 
-          <a href={hashPrefix + 'contact'} onClick={(event) => handleNavClick('contact', event)} className="site-nav-cta site-button site-button--outline">
-            Get Started
-          </a>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="site-theme-toggle"
+              aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+              title={theme === 'light' ? 'Dark mode' : 'Light mode'}
+            >
+              {theme === 'light' ? <Moon size={16} aria-hidden="true" /> : <Sun size={16} aria-hidden="true" />}
+            </button>
+            <a href={hashPrefix + 'contact'} onClick={(event) => handleNavClick('contact', event)} className="site-nav-cta site-button">
+              Get Started
+            </a>
+          </div>
         </div>
       </nav>
     </header>

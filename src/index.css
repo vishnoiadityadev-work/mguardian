@@ -4,11 +4,12 @@
 /* Hallmark · pre-emit critique: P4 H5 E5 S4 R5 V5 · weakest: P, copy must stay brand-verbatim per owner structure while eliminating tracked-caps eyebrows, nested card chrome, and purple-blue gradients */
 
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 @import "./tokens.css";
 @import "./base.css" layer(base);
 
 .bg-brand-accent {
-  background-color: var(--color-accent);
+  background-color: var(--color-accent-fill, var(--color-accent));
   color: var(--color-accent-ink);
 }
 
@@ -19,20 +20,31 @@
 /* Scroll-triggered reveals are hidden only when JavaScript is active and off-screen. */
 .js [data-reveal='pending'] {
   opacity: 0;
-  transform: translate3d(0, 22px, 0) scale(0.988);
+  transform: translate3d(0, 18px, 0);
+  will-change: opacity, transform;
 }
 
 [data-reveal='visible'] {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: translate3d(0, 0, 0);
   transition:
-    opacity var(--dur-med) var(--ease-fluid) var(--reveal-delay, 0ms),
-    transform var(--dur-slow) var(--ease-fluid) var(--reveal-delay, 0ms);
+    opacity 460ms var(--ease-fluid) var(--reveal-delay, 0ms),
+    transform 540ms var(--ease-fluid) var(--reveal-delay, 0ms);
 }
 
 /* Smooth page transitions when switching between homepage and dedicated subpages */
 .page-transition-stage {
   animation: pageStageIn var(--dur-short) var(--ease-out) both;
+}
+
+.animate-dash-flow {
+  animation: dashFlow 18s linear infinite;
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -160;
+  }
 }
 
 @keyframes pageStageIn {

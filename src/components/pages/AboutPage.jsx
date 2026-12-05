@@ -1,8 +1,8 @@
 import React from 'react';
 import { ArrowRight, CheckCircle2, Quote, ShieldCheck } from 'lucide-react';
 import PageBreadcrumb from '../common/PageBreadcrumb';
+import { VertexBentoShowcase, VertexTestimonialsGrid } from '../common/VertexArchitecture';
 import {
-  clientTestimonials,
   groupCompanies,
   leadershipTeam,
   operationalStandards,
@@ -45,11 +45,11 @@ export default function AboutPage({ onBackHome, onNavigatePage }) {
           </div>
 
           <div className="lg:col-span-5 bg-paper-2 rounded-card p-6 border border-rule space-y-3.5">
-            <div className="flex items-center justify-between border-b border-rule pb-3">
+            <div className="flex items-center justify-between gap-3 border-b border-rule pb-3">
               <h2 className="text-lg font-medium text-ink">
                 Operational Standards
               </h2>
-              <span className="text-xs font-medium px-2.5 py-0.5 rounded-pill bg-surface border border-rule text-ink-2">
+              <span className="shrink-0 whitespace-nowrap text-xs font-medium px-2.5 py-0.5 rounded-pill bg-surface border border-rule text-ink-2">
                 Est. 2023
               </span>
             </div>
@@ -94,15 +94,18 @@ export default function AboutPage({ onBackHome, onNavigatePage }) {
           </div>
 
           <div className="section-grid grid grid-cols-1 md:grid-cols-3 gap-6">
-            {statementCards.map(({ id, title, icon: Icon, lead, text }) => (
+            {statementCards.map(({ id, step, title, icon: Icon, lead, text }) => (
               <div
                 key={id}
                 className="glass-card-final rounded-card p-6 flex flex-col justify-between border border-rule bg-surface"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <Icon className="w-5 h-5 text-accent shrink-0" aria-hidden="true" />
-                    <span className="text-xs font-medium text-ink-2 bg-paper-2 px-2.5 py-0.5 rounded-pill">
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <div className="flex items-center gap-2">
+                      <Icon className="w-5 h-5 text-accent shrink-0" aria-hidden="true" />
+                      <span className="num text-xs font-bold text-accent">{step}</span>
+                    </div>
+                    <span className="text-xs font-medium text-ink-2 bg-paper-2 px-2.5 py-0.5 rounded-pill shrink-0 whitespace-nowrap">
                       {lead}
                     </span>
                   </div>
@@ -129,15 +132,18 @@ export default function AboutPage({ onBackHome, onNavigatePage }) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {groupCompanies.map(({ id, name, location, tag, icon: Icon, desc }) => (
+            {groupCompanies.map(({ id, step, name, location, tag, icon: Icon, desc }) => (
               <div
                 key={id}
                 className="bg-paper-2 rounded-card p-5 border border-rule flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <Icon className="w-5 h-5 text-accent shrink-0" aria-hidden="true" />
-                    <span className="text-xs font-medium px-2.5 py-0.5 rounded-pill bg-surface border border-rule text-ink-2">
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <div className="flex items-center gap-2">
+                      <Icon className="w-5 h-5 text-accent shrink-0" aria-hidden="true" />
+                      <span className="num text-xs font-bold text-accent">{step}</span>
+                    </div>
+                    <span className="text-xs font-medium px-2.5 py-0.5 rounded-pill bg-surface border border-rule text-ink-2 shrink-0 whitespace-nowrap">
                       {tag}
                     </span>
                   </div>
@@ -171,6 +177,14 @@ export default function AboutPage({ onBackHome, onNavigatePage }) {
           </div>
         </div>
 
+        {/* Interactive How Guardian Operates Bento */}
+        <div className="mb-12">
+          <div className="meta-section-header">
+            <h2>How Guardian Executes End-to-End</h2>
+          </div>
+          <VertexBentoShowcase />
+        </div>
+
         {/* Leadership Team */}
         <div className="mb-12">
           <div className="meta-section-header">
@@ -188,21 +202,8 @@ export default function AboutPage({ onBackHome, onNavigatePage }) {
           </div>
         </div>
 
-        {/* Client Testimonials */}
-        <div>
-          <div className="meta-section-header">
-            <h2>Client Testimonials</h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {clientTestimonials.map((item) => (
-              <blockquote key={item.author} className="meta-cap-card flex flex-col justify-between">
-                <p className="italic text-ink-2 mb-3">&ldquo;{item.quote}&rdquo;</p>
-                <footer className="text-xs font-bold text-ink">{item.author}</footer>
-              </blockquote>
-            ))}
-          </div>
-        </div>
+        {/* Client Testimonials (Interactive Rotating Marquee) */}
+        <VertexTestimonialsGrid heading="Client Testimonials" />
       </section>
     </main>
   );

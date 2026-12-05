@@ -12,6 +12,7 @@ import MetamorphosysPage from './components/pages/MetamorphosysPage';
 import AboutPage from './components/pages/AboutPage';
 import CareersPage from './components/pages/CareersPage';
 import ContactPage from './components/pages/ContactPage';
+import { VertexClosingCTA, VertexSpacerBand } from './components/common/VertexArchitecture';
 import { useBlueprintScroll } from './motion/useBlueprintScroll';
 import { useScrollReveal } from './motion/useScrollReveal';
 import { PAGE_PATHS, getPageFromPath } from './navigation/sectionHistory';
@@ -96,11 +97,18 @@ export default function App({ initialPage }) {
         return (
           <main className="site-main" ref={main}>
             <HeroUI />
+            <VertexSpacerBand />
             <ServicesUI onOpenServices={(e) => navigateToPage('services', e)} />
+            <VertexSpacerBand />
             <ProductsUI onOpenMetamorphosys={(e) => navigateToPage('metamorphosys', e)} />
+            <VertexSpacerBand />
             <MorphUI onOpenAbout={(e) => navigateToPage('about', e)} />
+            <VertexSpacerBand />
             <CareersUI onOpenCareers={(e) => navigateToPage('careers', e)} />
+            <VertexSpacerBand />
             <ContactUI onOpenContact={(e) => navigateToPage('contact', e)} />
+            <VertexSpacerBand />
+            <VertexClosingCTA />
           </main>
         );
     }

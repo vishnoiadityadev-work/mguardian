@@ -20,8 +20,7 @@ export default function CareersPage({ onBackHome, onNavigatePage }) {
             </p>
 
             <p className="text-base sm:text-lg text-ink-2 font-medium leading-relaxed max-w-2xl mb-6">
-              At The Guardian Group LLC, we empower exceptional talent to lead, innovate, and transform businesses
-              across India, the UAE, and international markets.
+              Join cross-border PMO, engineering, and legal teams shipping systems across India and the UAE.
             </p>
 
             <div className="home-flagship-actions">
@@ -39,9 +38,14 @@ export default function CareersPage({ onBackHome, onNavigatePage }) {
           </div>
 
           <div className="lg:col-span-5 bg-surface rounded-card p-6 border border-rule">
-            <h2 className="text-lg font-medium text-ink mb-4">
-              Culture &amp; Global Benefits
-            </h2>
+            <div className="flex items-center justify-between gap-2 mb-4">
+              <h2 className="text-lg font-medium text-ink">
+                Culture &amp; Global Benefits
+              </h2>
+              <span className="num text-xs font-bold px-2.5 py-0.5 rounded-pill bg-accent-wash text-accent shrink-0">
+                {careerPerks.length} Perks
+              </span>
+            </div>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 border-t border-rule pt-4">
               {careerPerks.map((perk) => (
                 <li

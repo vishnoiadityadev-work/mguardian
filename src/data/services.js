@@ -5,7 +5,7 @@ export const coreServices = [
     id: 'consultation',
     icon: UserRound,
     title: 'Business Consultation & Assessment',
-    detail: 'We offer full-service business consulting. We specialize in assisting clients in launching their business operations.',
+    detail: 'Full-service consulting, from market entry readiness to process optimization and governance.',
     detailTitle: 'Business Consulting & Assessment',
     capabilities: [
       'Process Optimization & Analysis',
@@ -19,7 +19,7 @@ export const coreServices = [
     id: 'project-management',
     icon: Briefcase,
     title: 'Project Management',
-    detail: 'We initiate, plan, execute, and manage how new projects or changes are implemented using specified procedures and principles. We do this while working within constraints like budgets and schedules.',
+    detail: 'Disciplined project initiation, planning, execution, and handover within fixed budgets and timelines.',
     detailTitle: 'End-to-End PMO Delivery',
     capabilities: [
       'Initiation & Detailed Planning',
@@ -34,7 +34,7 @@ export const coreServices = [
     id: 'it-services',
     icon: SquareCode,
     title: 'IT Services',
-    detail: 'Our IT services can help your business thrive in today’s digital landscape. Our team of experts can provide a variety of services, including Website Development, Custom Software Development and ERP Consulting.',
+    detail: 'Custom software engineering, modern web applications, and ERP consulting built for scale.',
     detailTitle: 'Integrated Technology Solutions',
     capabilities: [
       'Mission-Critical Applications',
@@ -48,7 +48,7 @@ export const coreServices = [
     id: 'project-finance',
     icon: Banknote,
     title: 'Project Finance',
-    detail: 'We provide specialized Project Financial Assistance, strategic venture evaluation, and capital advisory. We assist enterprises in structuring investor-ready funding, risk mitigation, and capital allocation to ensure project solvency and sustained growth.',
+    detail: 'Capital advisory, venture evaluation, and investor-ready structuring for project solvency and growth.',
     detailTitle: 'Capital Advisory & Structuring',
     capabilities: [
       'Strategic Venture Evaluation',
@@ -61,7 +61,7 @@ export const coreServices = [
     id: 'legal-compliance',
     icon: Scale,
     title: 'Legal & Compliance Services',
-    detail: 'Delivered through The Guardian Legal Shelter, we provide strategic legal support and regulatory guidance so your business operates with complete structural integrity across international jurisdictions.',
+    detail: 'Delivered by The Guardian Legal Shelter: entity licensing, structuring, and compliance across jurisdictions.',
     detailTitle: 'The Guardian Legal Shelter',
     capabilities: [
       'Cross-Border Entity Setup & Licensing',

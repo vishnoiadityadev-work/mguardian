@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import EngagementScopeConfigurator from '../common/EngagementScopeConfigurator';
 import PageBreadcrumb from '../common/PageBreadcrumb';
 import { coreServices, deliveryImpact } from '../../data/services';
 
@@ -14,8 +15,7 @@ export default function ServicesPage({ onBackHome, onNavigatePage }) {
             Our Core Services
           </h1>
           <p>
-            We translate strategy into results across interdependent domains: Project Management, Business Consulting
-            &amp; Assessment, IT Services, Project Finance, and Legal &amp; Compliance governance.
+            Strategy to execution across PMO consulting, IT engineering, finance, and compliance.
           </p>
           <div className="home-flagship-actions mt-5">
             <a
@@ -77,6 +77,8 @@ export default function ServicesPage({ onBackHome, onNavigatePage }) {
           ))}
         </div>
       </section>
+
+      <EngagementScopeConfigurator onNavigatePage={onNavigatePage} />
 
       <section className="site-section home-inner meta-page-capabilities" aria-labelledby="services-impact-title">
         <div className="meta-section-header">

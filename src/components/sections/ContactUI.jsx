@@ -8,7 +8,7 @@ export default function ContactUI({ onOpenContact }) {
   return (
     <section id="contact" className="site-section site-detail" aria-labelledby="contact-title" tabIndex={-1}>
       <div className="section-content home-inner site-contact">
-        {/* Left Column: Contact & Demo Introduction Overview */}
+        {/* Left Column: Clean Scannable Engagement Summary */}
         <div className="site-contact-intro">
           <h2 id="contact-title" className="text-3xl sm:text-4xl lg:text-5xl text-ink leading-[1.12] mb-3">
             <ShatterText>See What Your</ShatterText>{' '}
@@ -18,37 +18,28 @@ export default function ContactUI({ onOpenContact }) {
             <ShatterText>Could Become.</ShatterText>
           </h2>
 
-          <h3 className="text-base font-medium text-accent mb-3" style={{ fontFamily: 'var(--font-body)' }}>
-            Transform Concept to Digital Reality
-          </h3>
-
-          <p className="text-base sm:text-lg text-ink-2 font-medium leading-relaxed mb-6">
-            Request a tailored demonstration of Metamorphosys and discover a sharper, more connected way
-            to manage and scale your organization. Direct leadership review, scoped around your priorities with zero automated follow-up spam.
+          <p className="text-base text-ink-2 font-medium leading-relaxed mb-6">
+            Request a tailored <strong className="text-ink">Meta-Morphosys walkthrough</strong> scoped around your
+            priorities, with direct leadership review and zero automated follow-up spam.
           </p>
 
-          {/* 3-Step Engagement Plan */}
-          <div className="space-y-3.5 mb-6">
+          {/* Compact Hairline Engagement List (no card-inside-card boxes) */}
+          <dl className="space-y-3 mb-6">
             {EXPERIENCE_POINTS.map((point) => (
-              <div
-                key={point.number}
-                className="p-4 rounded-card bg-paper-2 border border-rule flex items-start gap-3.5 transition-colors hover:border-accent-edge"
-              >
-                <span className="num text-xs font-bold px-2.5 py-1 rounded-sm bg-accent-wash text-accent shrink-0 mt-0.5">
-                  {point.number}
-                </span>
-                <div>
-                  <h4 className="text-base text-ink">{point.title}</h4>
-                  <p className="text-sm text-muted leading-relaxed mt-0.5">{point.copy}</p>
-                </div>
+              <div key={point.number} className="border-l border-rule-2 pl-3.5 py-0.5">
+                <dt className="text-sm font-semibold text-ink flex items-center gap-2">
+                  <span className="num text-xs font-bold text-accent">{point.number}</span>
+                  <span>{point.title}</span>
+                </dt>
+                <dd className="text-xs text-muted mt-0.5 m-0">{point.copy}</dd>
               </div>
             ))}
-          </div>
+          </dl>
 
-          {/* Direct Regional Executive Lines (Reduces Effort Objection) */}
+          {/* Regional Desks Compact Row */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 pt-4 border-t border-rule">
             {OFFICE_LOCATIONS.map((office) => (
-              <div key={office.region} className="space-y-1">
+              <div key={office.region} className="space-y-0.5">
                 <p className="text-xs font-bold text-ink">{office.region}</p>
                 <a
                   href={office.phoneHref}
@@ -57,6 +48,7 @@ export default function ContactUI({ onOpenContact }) {
                   <Phone size={13} aria-hidden="true" />
                   <span className="num">{office.phone}</span>
                 </a>
+                <p className="text-[11px] text-muted">{office.hours}</p>
               </div>
             ))}
           </div>
@@ -68,7 +60,7 @@ export default function ContactUI({ onOpenContact }) {
             </a>
           </div>
 
-          {/* Direct Email Support & Security Info */}
+          {/* Direct Email & Security */}
           <div className="site-contact-details flex items-center justify-between pt-4 border-t border-rule text-sm">
             <a
               href="mailto:contactus@theguardiancorp.com"

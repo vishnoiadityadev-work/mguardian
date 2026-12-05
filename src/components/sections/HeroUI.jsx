@@ -1,29 +1,27 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import desktopPoster from '../../assets/guardian-motion/desktop.webp';
 import mobilePoster from '../../assets/guardian-motion/mobile.webp';
-import { COMPACT_FILM, useHeroFilm } from '../../motion/useHeroFilm.js';
+import { COMPACT_FILM } from '../../motion/useHeroFilm.js';
 import BlueprintTrace from '../layout/BlueprintTrace';
+import { CYMATIC_DEMO_KEY, SliderRevolutionHero } from '../ui/cymatic-particle-hero';
 import '../../styles/hero-motion.css';
 
 export default function HeroUI() {
-  const video = useRef(null);
-  const film = useHeroFilm({ video });
-
   return (
     <section id="home" className="site-section site-hero" aria-labelledby="home-title" tabIndex={-1}>
-      <div className="home-motion-track" data-motion-active={film.active}>
+      <div className="home-motion-track">
         <div className="home-masthead">
           <div className="home-inner home-intro">
             <h1 id="home-title">
-              Transforming Concept<br />{' '}to Reality.
+              Transforming <span className="text-accent">Concept</span><br />{' '}to <span className="text-accent">Reality</span>.
             </h1>
             <p className="home-lede">
               The Guardian Corp specializes in providing comprehensive services such as Project Management, IT Services,
               and Project Finance.
             </p>
             <div className="home-actions">
-              <a href="#services" className="site-button">Our services</a>
-              <a href="#products" className="site-button site-button--outline">Metamorphosys</a>
+              <a href="#products" className="site-button site-button--dots">Metamorphosys</a>
+              <a href="#services" className="site-button site-button--outline">Our services</a>
             </div>
           </div>
 
@@ -32,23 +30,12 @@ export default function HeroUI() {
               <source media={COMPACT_FILM} srcSet={mobilePoster} />
               <img src={desktopPoster} width={1152} height={864} alt="" fetchPriority="high" />
             </picture>
-            {film.src && (
-              <video
-                ref={video}
-                className="home-film"
-                data-variant={film.variant}
-                data-shown={film.shown}
-                src={film.src}
-                poster={film.variant === 'mobile' ? mobilePoster : desktopPoster}
-                muted
-                loop
-                autoPlay
-                playsInline
-                preload="auto"
-                disablePictureInPicture
-                aria-hidden="true"
-              />
-            )}
+            <SliderRevolutionHero
+              embedKey={CYMATIC_DEMO_KEY}
+              ariaLabel="Cymatic 3D particle morphing hero"
+              className="absolute inset-0 h-full w-full"
+              placeholderClassName="h-full w-full min-h-0 bg-transparent"
+            />
           </div>
         </div>
       </div>
@@ -57,46 +44,36 @@ export default function HeroUI() {
         <BlueprintTrace variant="plan" />
         <div className="home-story" id="guardian-story" tabIndex={-1}>
           <h2>Who we are</h2>
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div className="home-story-copy">
               <p>
-                We are dedicated to delivering the highest standard of excellence, guaranteeing our clients’ utmost
-                certainty and complete satisfaction through our exceptional work and service.
-              </p>
-              <p>
-                We aim to empower our clients to achieve their objectives by providing innovative and tailored project
-                management and Technology solutions, delivered with the highest level of professionalism, integrity, and
-                commitment.
+                We deliver the <strong className="text-ink">highest standard of execution:</strong> uniting PMO,
+                consulting, and custom engineering.
               </p>
               <p className="home-story-promise">
-                The Guardian Corp has delivered quality products to every client &amp; We assure to deliver the same quality
-                work.
-              </p>
-              <p>
-                By combining a variety of voices and technology, we embrace an open style of working. We work closely
-                together, openly exchange ideas, and quickly implement ground-breaking technologies that have an exponential
-                influence on how business is conducted.
+                <strong className="text-accent">2 hubs (Dubai &amp; Pune), 1 unified standard:</strong>{' '}
+                Consistent, predictable delivery.
               </p>
             </div>
 
-            <dl className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-rule text-sm">
-              <div>
-                <dt className="font-bold text-ink mb-1">The execution gap</dt>
-                <dd className="text-muted leading-relaxed">
-                  Splitting strategy, legal setup, engineering, and finance across separate vendors slows delivery and obscures accountability.
-                </dd>
+            <dl className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-4 border-t border-rule text-sm">
+              <div className="border-l border-rule-2 pl-3.5">
+                <dt className="font-bold text-ink">
+                  <span className="num text-accent mr-1.5">01</span> The execution gap
+                </dt>
+                <dd className="text-muted text-xs mt-1">No siloed vendors or split accountability.</dd>
               </div>
-              <div>
-                <dt className="font-bold text-ink mb-1">One guided system</dt>
-                <dd className="text-muted leading-relaxed">
-                  Operating from Dubai and Pune, our teams align PMO discipline, regulatory setup, and custom technology under one roof.
-                </dd>
+              <div className="border-l border-rule-2 pl-3.5">
+                <dt className="font-bold text-ink">
+                  <span className="num text-accent mr-1.5">02</span> 1 guided system
+                </dt>
+                <dd className="text-muted text-xs mt-1">PMO, legal, and build unified across 2 hubs.</dd>
               </div>
-              <div>
-                <dt className="font-bold text-ink mb-1">Predictable delivery</dt>
-                <dd className="text-muted leading-relaxed">
-                  Every engagement moves from initial scope and investor structuring to live systems and operational clarity.
-                </dd>
+              <div className="border-l border-rule-2 pl-3.5">
+                <dt className="font-bold text-ink">
+                  <span className="num text-accent mr-1.5">03</span> Predictable delivery
+                </dt>
+                <dd className="text-muted text-xs mt-1">Structured milestones from scope to launch.</dd>
               </div>
             </dl>
           </div>

@@ -63,6 +63,11 @@ function seoPagesPlugin() {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss(), seoPagesPlugin()],
+  resolve: {
+    alias: {
+      '@': resolve(__dirname, 'src'),
+    },
+  },
   server: {
     allowedHosts: [
       '.ngrok-free.dev',

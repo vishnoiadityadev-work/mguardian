@@ -19,6 +19,7 @@ export const EXPERIENCE_POINTS = [
 export const OFFICE_LOCATIONS = [
   {
     region: 'Dubai / Sharjah, UAE',
+    hours: 'Sun–Fri · 9:00–18:00 GST (UTC+4)',
     entity: 'The Guardian Group LLC',
     address: 'Shams Business Center, Sharjah Media City Free Zone, UAE',
     phone: '+971 508 554 700',
@@ -27,6 +28,7 @@ export const OFFICE_LOCATIONS = [
   },
   {
     region: 'Pune, India',
+    hours: 'Mon–Sat · 9:30–18:30 IST (UTC+5:30)',
     entity: 'The Guardian Corp',
     address: 'Pune, Maharashtra, India',
     phone: '+91 90215 38880',

@@ -1,36 +1,38 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import metamorphosysScreenshot from '../../assets/metamorphosys-preview.webp';
-import { METAMORPHOSYS_PAGE_PATH, cockpitPillars } from '../../data/metamorphosys';
+import { METAMORPHOSYS_PAGE_PATH, METAMORPHOSYS_STAGES } from '../../data/metamorphosys';
 
+/**
+ * Compact homepage teaser section for Meta-Morphosys.
+ * Routes visitors to the dedicated /metamorphosys page for the full breakdown.
+ */
 export default function ProductsUI({ onOpenMetamorphosys }) {
   return (
     <section id="products" className="site-section home-inner site-product" aria-labelledby="products-title" tabIndex={-1}>
       <div className="home-flagship">
         <div className="home-flagship-copy">
-          <h2 id="products-title">Metamorphosys</h2>
+          <span className="home-product-eyebrow">
+            By The Guardian Group LLC ·
+          </span>
+          <h2 id="products-title">Meta-Morphosys</h2>
           <p className="home-product-subtitle">
-            The AI-Native Business Operating Platform
+            Run Your Business on Autopilot
           </p>
           <p>
-            Metamorphosys by The Guardian Corp is a unified workspace bringing organizational visibility and META Cockpit
-            operational control into one intelligent dashboard. Replace disconnected spreadsheets and fragmented status
-            reports with one live operating picture for leadership.
+            Your business should not depend on you managing every single activity manually.{' '}
+            <strong className="text-ink">Meta-Morphosys</strong> brings daily information together and develops a{' '}
+            <strong className="text-ink">Living Understanding</strong> that helps operations move forward.
           </p>
-          <ul className="home-product-capabilities" aria-label="Metamorphosys highlights">
-            {cockpitPillars.map(({ title, subtitle }) => (
-              <li key={title}>
-                {title}: {subtitle}
-              </li>
-            ))}
-          </ul>
+          <br />
+
           <div className="home-flagship-actions">
             <a
               href={METAMORPHOSYS_PAGE_PATH}
               onClick={onOpenMetamorphosys}
-              className="site-button"
+              className="site-button site-button--dots"
             >
-              Explore Metamorphosys
+              Explore Meta-Morphosys
               <ArrowRight size={16} aria-hidden="true" />
             </a>
             <a href="#contact" className="site-button site-button--outline">
@@ -43,7 +45,7 @@ export default function ProductsUI({ onOpenMetamorphosys }) {
           href={METAMORPHOSYS_PAGE_PATH}
           onClick={onOpenMetamorphosys}
           className="meta-screenshot-stage"
-          aria-label="Open Metamorphosys platform details page"
+          aria-label="Open Meta-Morphosys platform details page"
         >
           <figure className="meta-screenshot-figure">
             <img
@@ -52,9 +54,15 @@ export default function ProductsUI({ onOpenMetamorphosys }) {
               height={505}
               loading="lazy"
               decoding="async"
-              alt="Metamorphosys Nucleus workspace showing organization sync rate, recent discovery, and intelligence budget"
+              alt="Meta-Morphosys Nucleus workspace preview"
             />
-            <figcaption>Metamorphosys workspace preview</figcaption>
+            <figcaption>
+              <span>Meta-Morphosys Nucleus workspace</span>
+              <span className="meta-stage-cue inline-flex items-center gap-1" aria-hidden="true">
+                <span>See how it works</span>
+                <ArrowRight size={13} aria-hidden="true" />
+              </span>
+            </figcaption>
           </figure>
         </a>
       </div>
