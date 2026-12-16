@@ -1,12 +1,17 @@
 import React from 'react';
 import { ArrowRight, Building2, Mail, MapPin, Phone } from 'lucide-react';
+import guardianCrest from '../../assets/guardian-crest.png';
+import guardianBanner from '../../assets/guardian-banner.png';
+import { METAMORPHOSYS_PATH } from '../../navigation/sectionHistory';
 
 export default function Footer({ activePage = 'home', onNavigateSection, onNavigatePage }) {
   const currentYear = new Date().getFullYear();
   const hashPrefix = activePage !== 'home' ? '/#' : '#';
 
   function handleSectionLink(sectionId, event) {
-    onNavigateSection?.(sectionId, event);
+    if (onNavigateSection) {
+      onNavigateSection(sectionId, event);
+    }
   }
 
   function handlePageLink(pageKey, event) {
@@ -19,19 +24,34 @@ export default function Footer({ activePage = 'home', onNavigateSection, onNavig
         {/* Top Editorial Brand Band */}
         <div className="site-footer-top">
           <div className="site-footer-brand">
-            <h2 className="site-footer-wordmark">The Guardian Group LLC</h2>
+            <a
+              href="/"
+              onClick={(event) => handleSectionLink('home', event)}
+              className="inline-flex items-center gap-2.5 mb-3"
+              aria-label="The Guardian Corp home"
+            >
+              <img src={guardianCrest} width={34} height={36} alt="" className="h-9 w-auto object-contain" />
+              <img
+                src={guardianBanner}
+                width={180}
+                height={24}
+                alt="The Guardian Corp"
+                className="h-6 w-auto object-contain brightness-0 invert"
+              />
+            </a>
             <p className="site-footer-tagline">
-              Your Guardian from Concept to Reality. Project Management, IT Services, Project Finance, and Metamorphosys across India and the UAE.
+              Your Guardian from Concept to Reality. Project Management, IT Services, Project Finance, and
+              Meta-Morphosys across India and the UAE.
             </p>
           </div>
 
           <div className="site-footer-top-actions">
             <a
-              href={hashPrefix + 'contact'}
-              onClick={(event) => handleSectionLink('contact', event)}
+              href="/contact"
+              onClick={(event) => handlePageLink('contact', event)}
               className="site-footer-cta"
             >
-              <span>Request Consultation</span>
+              <span>Request Free Consultation</span>
               <ArrowRight size={16} aria-hidden="true" />
             </a>
           </div>
@@ -111,8 +131,8 @@ export default function Footer({ activePage = 'home', onNavigateSection, onNavig
                 </a>
               </li>
               <li>
-                <a href="/metamorphosys" onClick={(event) => handlePageLink('metamorphosys', event)} className="site-footer-nav-link">
-                  Metamorphosys
+                <a href={METAMORPHOSYS_PATH} onClick={(event) => handlePageLink('metamorphosys', event)} className="site-footer-nav-link">
+                  Meta-Morphosys
                 </a>
               </li>
               <li>
@@ -160,6 +180,14 @@ export default function Footer({ activePage = 'home', onNavigateSection, onNavig
           <div className="site-footer-legal">
             <p>© {currentYear} The Guardian Group LLC</p>
             <p className="site-footer-slogan">Your Guardian from Concept to Reality.</p>
+            <p className="mt-1 flex flex-wrap gap-3 text-xs">
+              <a href="/privacy" onClick={(event) => handlePageLink('privacy', event)} className="site-footer-nav-link">
+                Privacy Policy
+              </a>
+              <a href="/terms" onClick={(event) => handlePageLink('terms', event)} className="site-footer-nav-link">
+                Terms &amp; Conditions
+              </a>
+            </p>
           </div>
 
           <div className="site-footer-social-row" aria-label="Social profiles">

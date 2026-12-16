@@ -19,8 +19,8 @@ export default function ContactUI({ onOpenContact }) {
           </h2>
 
           <p className="text-base text-ink-2 font-medium leading-relaxed mb-6">
-            Request a tailored <strong className="text-ink">Meta-Morphosys walkthrough</strong> scoped around your
-            priorities, with direct leadership review and zero automated follow-up spam.
+            Schedule a <strong className="text-ink">consultation with The Guardian Corp</strong> scoped around your
+            business priorities across Project Management, Business Consultation, IT Services, and Project Finance.
           </p>
 
           {/* Compact Hairline Engagement List (no card-inside-card boxes) */}

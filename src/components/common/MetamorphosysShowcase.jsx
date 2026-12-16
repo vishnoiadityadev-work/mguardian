@@ -3,84 +3,80 @@ import {
   Activity,
   CheckCircle2,
   Compass,
+  Expand,
   Layers,
   Sparkles,
   TrendingUp,
 } from 'lucide-react';
-import metamorphosysScreenshot from '../../assets/metamorphosys-preview.webp';
+import metaNucleusImg from '../../assets/meta-screenshots/meta-nucleus.png';
+import metaPhasesImg from '../../assets/meta-screenshots/meta-phases.png';
+import metaCompanyImg from '../../assets/meta-screenshots/meta-company.png';
+import metaSeoImg from '../../assets/meta-screenshots/meta-seo.png';
 
 const STAGE_FEATURES = [
   {
     id: 'information',
     step: '01',
-    title: 'Information',
-    headline: 'Bring all business activity into one place.',
-    description:
-      'Brings daily information together across customers, projects, team members, communication, finances, and operations—so nothing stays buried in silos.',
-    traditional: 'Traditional software: Stores fragmented records across separate apps.',
-    metaWay: 'Meta-Morphosys: Connects your business information into a shared picture.',
+    title: 'Connect Daily Information',
+    headline: 'Customers, projects, and finances in one connected place.',
+    description: 'Unites everyday business updates so nothing stays buried in separate spreadsheets or chat threads.',
+    screenshot: metaCompanyImg,
+    alt: 'Meta-Morphosys company overview unifying organization identity and website coverage',
     visual: 'nodes',
     highlights: [
       { label: 'Focus', value: 'Unified Information' },
-      { label: 'Covers', value: 'Customers, Projects & Finances' },
-      { label: 'Outcome', value: 'Zero scattered spreadsheets' },
+      { label: 'Scope', value: 'Customers & Finances' },
     ],
   },
   {
     id: 'intelligence',
     step: '02',
-    title: 'Intelligence',
-    headline: 'Move beyond static reports to Living Understanding.',
-    description:
-      'Instead of merely storing numbers or displaying charts, Meta-Morphosys understands how your business runs and spots what needs attention.',
-    traditional: 'Traditional software: Displays static dashboards and waits for you to interpret them.',
-    metaWay: 'Meta-Morphosys: Builds a Living Understanding of what matters right now.',
+    title: 'Living Understanding',
+    headline: 'Understand how your business actually runs.',
+    description: 'Goes beyond static charts to maintain an evolving picture of processes and priorities.',
+    screenshot: metaNucleusImg,
+    alt: 'Meta-Morphosys Nucleus workspace showing live sync rate and recent discovery',
     visual: 'wave',
     highlights: [
       { label: 'Mode', value: 'Living Understanding' },
-      { label: 'Insight', value: 'Identifies bottlenecks early' },
-      { label: 'Clarity', value: 'Accessible without tech jargon' },
+      { label: 'Clarity', value: 'Plain-language insights' },
     ],
   },
   {
     id: 'action',
     step: '03',
-    title: 'Action',
-    headline: 'Turn understanding into coordinated action.',
-    description:
-      'Identifies what needs to happen next and moves routine operations forward through guided workflows—without requiring constant manual intervention.',
-    traditional: 'Traditional software: Waits for manual instructions on every step.',
-    metaWay: 'Meta-Morphosys: Coordinates next steps and workflows automatically.',
+    title: 'Guided Action',
+    headline: 'Move routine work forward without chasing.',
+    description: 'Highlights what needs attention next and guides coordinated operational workflows.',
+    screenshot: metaSeoImg,
+    alt: 'Meta-Morphosys homepage technical report with actionable findings and severity counters',
     visual: 'pipeline',
     highlights: [
-      { label: 'Execution', value: 'Guided Action Queues' },
-      { label: 'Workload', value: 'Less repetitive manual busywork' },
-      { label: 'Control', value: 'Human-aligned clarity' },
+      { label: 'Execution', value: 'Coordinated Next Steps' },
+      { label: 'Speed', value: 'Fewer manual bottlenecks' },
     ],
   },
   {
     id: 'growth',
     step: '04',
-    title: 'Growth',
-    headline: 'Run your business on Autopilot—and scale.',
-    description:
-      'Built especially to empower lean founders and growing organizations to step out of daily micromanagement and focus on building the business.',
-    traditional: 'Traditional software: Demands heavier coordination as your team grows.',
-    metaWay: 'Meta-Morphosys: Moves operations toward autonomy so you can scale.',
+    title: 'Run on Autopilot',
+    headline: 'Focus on growth, not repetitive oversight.',
+    description: 'Frees lean founders and small teams from managing every daily step manually.',
+    screenshot: metaPhasesImg,
+    alt: 'Meta-Morphosys phased metamorphosis progression from Early Prophase to Telophase',
     visual: 'bars',
     highlights: [
-      { label: 'Vision', value: 'Autopilot Operations' },
-      { label: 'Built For', value: 'Solo founders to multi-team firms' },
-      { label: 'Benefit', value: 'Time back for growth' },
+      { label: 'Vision', value: 'Autopilot Rhythm' },
+      { label: 'Built For', value: 'Lean & Growing Teams' },
     ],
   },
 ];
 
 const COMPARISON_PILLARS = [
-  { icon: Layers, title: 'Stores → Understands', sub: 'Turns raw information into clarity' },
-  { icon: Sparkles, title: 'Reports → Intelligence', sub: 'Develops a living view of your business' },
-  { icon: Compass, title: 'Waits → Guides Action', sub: 'Surfaces what needs to happen next' },
-  { icon: TrendingUp, title: 'Manual → Autopilot', sub: 'Frees owners to focus on growth' },
+  { icon: Layers, title: 'Stores -> Understands', sub: 'Turns fragmented data into clarity' },
+  { icon: Sparkles, title: 'Reports -> Intelligence', sub: 'Builds a living business view' },
+  { icon: Compass, title: 'Waits -> Guides Action', sub: 'Surfaces what happens next' },
+  { icon: TrendingUp, title: 'Manual -> Autopilot', sub: 'Frees time for strategic growth' },
 ];
 
 function MiniCardPreview({ kind }) {
@@ -129,10 +125,16 @@ function MiniCardPreview({ kind }) {
   );
 }
 
-export default function MetamorphosysShowcase() {
-  // 'nucleus' displays real screenshot preview; clicking any right stage explains how Meta-Morphosys transforms that layer
+export default function MetamorphosysShowcase({ onExpandImage }) {
   const [selectedStage, setSelectedStage] = useState('nucleus');
   const activeStage = STAGE_FEATURES.find((item) => item.id === selectedStage);
+  const currentScreenshot = activeStage ? activeStage.screenshot : metaNucleusImg;
+  const currentAlt = activeStage
+    ? activeStage.alt
+    : 'Meta-Morphosys Nucleus workspace showing live sync rate and organizational overview';
+  const currentTitle = activeStage
+    ? `Meta-Morphosys / ${activeStage.step} · ${activeStage.title}`
+    : 'Meta-Morphosys / Nucleus Workspace';
 
   return (
     <section
@@ -141,104 +143,101 @@ export default function MetamorphosysShowcase() {
     >
       <header className="meta-bento-header">
         <h2 id="meta-showcase-heading">
-          Run your business on Autopilot, from<br />
-          Information to Growth.
+          Run your business on Autopilot,<br />
+          from Information to Growth.
         </h2>
       </header>
 
       <div className="meta-bento-split">
         <div className="meta-bento-stage">
           <div className="meta-bento-stage-bar">
-            <span className="meta-bento-stage-title">
-              {activeStage
-                ? `Meta-Morphosys / ${activeStage.step} · ${activeStage.title}`
-                : 'Meta-Morphosys / Nucleus Workspace'}
-            </span>
-            <button
-              type="button"
-              onClick={() => setSelectedStage('nucleus')}
-              aria-pressed={selectedStage === 'nucleus'}
-              className={`meta-bento-reset ${selectedStage === 'nucleus' ? 'is-current' : ''}`}
-            >
-              Nucleus Preview
-            </button>
+            <span className="meta-bento-stage-title">{currentTitle}</span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => onExpandImage?.({ src: currentScreenshot, alt: currentAlt, title: currentTitle })}
+                className="meta-bento-reset inline-flex items-center gap-1"
+                aria-label="Expand workspace screenshot"
+              >
+                <Expand size={12} aria-hidden="true" />
+                <span>Zoom</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setSelectedStage('nucleus')}
+                aria-pressed={selectedStage === 'nucleus'}
+                className={`meta-bento-reset ${selectedStage === 'nucleus' ? 'is-current' : ''}`}
+              >
+                Nucleus Preview
+              </button>
+            </div>
           </div>
 
-          {selectedStage === 'nucleus' ? (
-            <figure className="meta-bento-screenshot">
-              <img
-                src={metamorphosysScreenshot}
-                width={1024}
-                height={505}
-                alt="Meta-Morphosys Nucleus workspace showing early sync progress and organizational overview"
-              />
-            </figure>
-          ) : (
-            <div className="meta-bento-live-view">
-              <div className="space-y-2 pb-2">
-                <h3 className="text-xl text-ink" style={{ fontFamily: 'var(--font-display)' }}>
-                  {activeStage.headline}
-                </h3>
-                <p className="text-sm text-ink-2 leading-relaxed m-0">
-                  {activeStage.description}
-                </p>
-              </div>
+          <button
+            type="button"
+            onClick={() => onExpandImage?.({ src: currentScreenshot, alt: currentAlt, title: currentTitle })}
+            className="group relative block w-full text-left cursor-zoom-in overflow-hidden rounded-lg border border-rule"
+            aria-label={`Inspect ${currentTitle} in full size`}
+          >
+            <img
+              src={currentScreenshot}
+              width={1024}
+              height={540}
+              alt={currentAlt}
+              className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-[1.015]"
+            />
+          </button>
 
-              <div className="meta-bento-kpis">
-                {activeStage.highlights.map((item) => (
-                  <div key={item.label} className="meta-bento-kpi">
-                    <span className="meta-bento-kpi-head">
-                      <span>{item.label}</span>
-                    </span>
-                    <strong className="text-sm font-semibold">{item.value}</strong>
-                  </div>
+          {activeStage && (
+            <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-rule">
+              <div>
+                <h3 className="text-base sm:text-lg font-semibold text-ink m-0">{activeStage.headline}</h3>
+                <p className="text-sm text-ink-2 mt-1 mb-0">{activeStage.description}</p>
+              </div>
+              <div className="flex flex-wrap gap-2 shrink-0">
+                {activeStage.highlights.map((h) => (
+                  <span key={h.label} className="rounded-pill border border-rule bg-surface px-3 py-1 text-xs font-medium text-ink">
+                    {h.value}
+                  </span>
                 ))}
-              </div>
-
-              <div className="meta-bento-chart">
-                <div className="space-y-2 py-2 text-xs">
-                  <p className="text-muted m-0">{activeStage.traditional}</p>
-                  <p className="text-accent font-semibold m-0">{activeStage.metaWay}</p>
-                </div>
               </div>
             </div>
           )}
         </div>
 
-        {/* Right 2x2 Bento: The Four Key Stages */}
-        <div className="meta-bento-right" role="group" aria-label="Meta-Morphosys four key stages">
+        <div className="meta-bento-cards" role="tablist" aria-label="Meta-Morphosys operational stages">
           {STAGE_FEATURES.map((stage) => {
-            const isSelected = selectedStage === stage.id;
+            const selected = stage.id === selectedStage;
             return (
               <button
                 key={stage.id}
                 type="button"
-                aria-pressed={isSelected}
-                onClick={() => setSelectedStage(isSelected ? 'nucleus' : stage.id)}
-                className={`meta-bento-card ${isSelected ? 'is-selected' : ''}`}
+                role="tab"
+                aria-selected={selected}
+                onClick={() => setSelectedStage(stage.id)}
+                className={`meta-bento-card ${selected ? 'is-active' : ''}`}
               >
+                <div className="meta-bento-card-head">
+                  <span className="num text-xs font-bold text-accent">{stage.step}</span>
+                  <strong>{stage.title}</strong>
+                </div>
                 <MiniCardPreview kind={stage.visual} />
-                <h3>
-                  <span className="num text-accent mr-1.5">{stage.step}</span>
-                  {stage.title}
-                </h3>
-                <p>{stage.description}</p>
+                <p className="text-sm text-ink-2 m-0">{stage.headline}</p>
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Traditional Software vs Meta-Morphosys Shift */}
-      <div className="meta-bento-stack-row">
+      <div className="meta-bento-footer">
         {COMPARISON_PILLARS.map(({ icon: Icon, title, sub }) => (
-          <div key={title} className="meta-bento-stack-item">
-            <span className="meta-bento-stack-icon" aria-hidden="true">
-              <Icon size={17} />
+          <div key={title} className="meta-bento-pillar">
+            <span className="meta-bento-pillar-icon" aria-hidden="true">
+              <Icon size={16} />
             </span>
             <div>
               <strong>{title}</strong>
-              <span>{sub}</span>
+              <span className="text-sm text-ink-2">{sub}</span>
             </div>
           </div>
         ))}

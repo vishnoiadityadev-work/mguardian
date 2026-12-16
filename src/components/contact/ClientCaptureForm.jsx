@@ -1,6 +1,8 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { submitClientCapture } from '../../services/submit.js';
 import '../../styles/contact-form.css';
+
+const TURNSTILE_SITE_KEY = import.meta.env?.VITE_TURNSTILE_SITE_KEY?.trim() || '';
 
 const DEMO_INTENTION = 'Metamorphosys Demo';
 
@@ -160,6 +162,21 @@ function Lock() {
   );
 }
 
+function TurnstileWidget({ siteKey }) {
+  useEffect(() => {
+    if (typeof document === 'undefined' || !siteKey) return;
+    if (document.querySelector('script[data-turnstile-loader]')) return;
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+    script.async = true;
+    script.defer = true;
+    script.dataset.turnstileLoader = 'true';
+    document.head.appendChild(script);
+  }, [siteKey]);
+
+  return <div className="cf-turnstile mb-3" data-sitekey={siteKey} />;
+}
+
 export default function ClientCaptureForm() {
   const [activeStep, setActiveStep] = useState(0);
   const [country, setCountry] = useState('uae');
@@ -274,6 +291,12 @@ export default function ClientCaptureForm() {
       return;
     }
 
+    const turnstileToken = String(raw.get('cf-turnstile-response') || '').trim();
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      setFieldError('Please complete the human verification challenge before submitting.');
+      return;
+    }
+
     submitLock.current = true;
     setFieldError('');
     setIsSubmitting(true);
@@ -321,6 +344,7 @@ export default function ClientCaptureForm() {
         const value = String(raw.get(key) || '').trim();
         if (value) payload.append(key, value);
       }
+      if (turnstileToken) payload.append('turnstile_token', turnstileToken);
 
       if (!(idDocument instanceof File) || idDocument.size === 0) {
         throw new Error('Please attach an identity document to continue.');
@@ -634,6 +658,9 @@ export default function ClientCaptureForm() {
             </fieldset>
 
             <div className="mt-form__footer">
+              {TURNSTILE_SITE_KEY && activeStep === STEPS.length - 1 && (
+                <TurnstileWidget siteKey={TURNSTILE_SITE_KEY} />
+              )}
               <div className="mt-message" aria-live="polite">
                 {fieldError && <p role="alert">{fieldError}</p>}
               </div>

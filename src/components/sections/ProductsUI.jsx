@@ -24,6 +24,17 @@ export default function ProductsUI({ onOpenMetamorphosys }) {
             <strong className="text-ink">Meta-Morphosys</strong> brings daily information together and develops a{' '}
             <strong className="text-ink">Living Understanding</strong> that helps operations move forward.
           </p>
+          <ol
+            className="home-product-stages flex flex-wrap gap-x-4 gap-y-1 text-xs uppercase tracking-wide text-muted"
+            aria-label="Meta-Morphosys stages"
+          >
+            {METAMORPHOSYS_STAGES.map((stage) => (
+              <li key={stage.id}>
+                <span className="num text-accent mr-1">{stage.step}</span>
+                {stage.title}
+              </li>
+            ))}
+          </ol>
           <br />
 
           <div className="home-flagship-actions">

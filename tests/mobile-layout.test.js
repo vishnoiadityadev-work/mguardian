@@ -98,52 +98,35 @@ test('the phone menu can disclose all six existing destinations', () => {
 });
 
 test('the hero and every homepage section link cleanly to their dedicated pages and destinations', () => {
-  assert.match(html, /<a[^>]*href="#contact"[^>]*>Get Started<\/a>/);
+  assert.match(html, /<a[^>]*href="\/products\/meta-morphosys"[^>]*>Explore Meta-Morphosys<\/a>/);
   assert.match(html, /<a[^>]*href="#services"[^>]*>Our services<\/a>/);
-  assert.ok(/<a[^>]*href="#products"[^>]*>Metamorphosys<\/a>/.test(html),
-    'The Metamorphosys hero button must link to the Products section');
+  assert.match(html, /<a[^>]*href="\/contact"[^>]*>Book a Free Consulting Call\b/);
+  assert.match(html, /<a[^>]*href="\/contact"[^>]*>Book a Demo\b/);
+  assert.match(html, /<a[^>]*href="\/products\/meta-morphosys"[^>]*>Explore Meta-Morphosys<\/a>/);
 
-  assert.match(html, /<a[^>]*href="\/services"[^>]*>Explore Services Page\b/);
-  assert.match(html, /<a[^>]*href="\/metamorphosys"[^>]*>Explore Meta-Morphosys\b/);
+  assert.match(html, /<a[^>]*href="\/services"[^>]*>Explore Services\b/);
+  assert.match(html, /<a[^>]*href="\/services\/business-consultation-assessment"[^>]*>Learn More\b/);
   assert.match(html, /<a[^>]*href="\/about"[^>]*>Explore Company Profile Page\b/);
   assert.match(html, /<a[^>]*href="\/careers"[^>]*>Explore Careers Page\b/);
   assert.match(html, /<a[^>]*href="\/contact"[^>]*>Open Contact Page &amp; Offices\b/);
 
   assert.match(metamorphosysHtml, /<a[^>]*href="https:\/\/meta\.theguardiancorp\.com\/cockpit"[^>]*>Open MetaMorphosys\b/);
   assert.match(metamorphosysHtml, /<a[^>]*href="https:\/\/meta\.theguardiancorp\.com\/cockpit"[^>]*>Visit Metamorphosys Website\b/);
-  assert.match(html, /href="https:\/\/theguardiancorp\.com\/business-consultation-assessment"/);
-  assert.match(html, /href="https:\/\/theguardiancorp\.com\/project-managment"/);
 });
 
 const homepageCopy = {
   home: [
-    'Transforming Concept to Reality.',
-    'The Guardian Corp specializes in providing comprehensive services such as Project Management, IT Services, and Project Finance.',
-    'highest standard of execution',
-    '2 hubs (Dubai & Pune), 1 unified standard:',
-    'The execution gap',
-    '1 guided system',
-    'Predictable delivery',
+    'Your Guardian from Concept to Reality.',
+    'Business Consultation & Assessment, Project Management, IT Services, and Project Finance.',
+    'Book a Free Consulting Call',
+    'Run Your Business on Autopilot.',
+    'Your Business Digital Twin',
+    'Book a Demo',
   ],
   services: [
     'Our Core Services',
-    '3 core domains: Project Management, Consulting, and Technology.',
-    'Full-service consulting, from market entry readiness to process optimization and governance.',
-    'Disciplined project initiation, planning, execution, and handover within fixed budgets and timelines.',
-    'Custom software engineering, modern web applications, and ERP consulting built for scale.',
-    'Initiation & Detailed Planning', 'Execution, Monitoring & Handover', 'Rigorous Risk Management',
-    'Optimized Resource Allocation', 'Stakeholder Coordination', 'Process Optimization & Analysis',
-    'Development of Actionable Roadmaps', 'Capital advisory, venture evaluation, and investor-ready structuring for project solvency and growth.', 'Strategic Venture Evaluation',
-    'Finance-Ready Investor Structuring', 'Mission-Critical Applications', 'Custom Software Engineering',
-    'Digital Transformation Strategy', 'Web Design & Data Analytics', 'SEO & Content Marketing',
-    'Explore Services Page', 'Explore Products', 'Start Conversation', 'Unified Execution Architecture',
-  ],
-  products: [
-    'Meta-Morphosys',
-    'Run Your Business on Autopilot',
-    'Your business should not depend on you managing every single activity manually.',
-    'Living Understanding', '01 Information', '02 Intelligence', '03 Action', '04 Growth',
-    'Explore Meta-Morphosys',
+    'Business Consultation & Assessment, Project Management, IT Services, and Project Finance.',
+    'Explore Services',
   ],
   about: [
     'A trusted delivery partner across India & the UAE, turning complex strategy into measurable operational execution.',
@@ -152,13 +135,22 @@ const homepageCopy = {
     'Explore Company Profile Page',
   ],
   careers: [
-    'Build Next-Generation Solutions With Us', 'Senior Project Manager', 'Lead Full-Stack & AI Engineer',
-    'Business & Legal Consultant', 'Apply / Send CV', 'View All Openings', 'Apply For Position',
+    'Shape The Future.',
+    'Build Next-Generation Solutions With Us',
+    'Apply / Send CV',
     'Explore Careers Page',
+  ],
+  'guardian-story': [
+    'Who we are',
+    'highest standard of execution',
+    '2 hubs (Dubai & Pune), 1 unified standard:',
+    'The execution gap',
+    '1 guided system',
+    'Predictable delivery',
   ],
   contact: [
     'See What Your Business Could Become.',
-    'Request a tailored Meta-Morphosys walkthrough scoped around your priorities, with direct leadership review and zero automated follow-up spam.',
+    'Schedule a consultation with The Guardian Corp',
     'Built around your business', 'Practical from day one', 'A clear path forward',
     'Open Contact Page & Offices',
   ],
@@ -173,14 +165,11 @@ for (const [id, copy] of Object.entries(homepageCopy)) {
   });
 }
 
-test('only Metamorphosys uses the teaser layout on the homepage', () => {
-  const productsTeaser = html.match(/<section\b[^>]*\bid="products"[^>]*>([\s\S]*?)<\/section>/)?.[1] || '';
-  assert.doesNotMatch(productsTeaser, /meta\.theguardiancorp\.com\/cockpit/,
-    'Homepage Metamorphosys teaser must route through the dedicated Metamorphosys page first');
-  assert.doesNotMatch(productsTeaser, /home-pillar-grid/,
-    'Homepage Metamorphosys section should stay a compact teaser rather than rendering the full pillar grid');
-  assert.match(productsTeaser, /<img\b[^>]*alt="Meta-Morphosys Nucleus workspace/i,
-    'Homepage Metamorphosys teaser should showcase the real Metamorphosys screenshot');
+test('homepage removes standalone Meta-Morphosys section while keeping Hero Slide 2 teaser', () => {
+  assert.doesNotMatch(html, /<section\b[^>]*\bid="products"[^>]*>/,
+    'Standalone Meta-Morphosys section should be removed from homepage body');
+  assert.match(html, /Run Your Business on Autopilot/,
+    'Hero Slide 2 should introduce Meta-Morphosys');
 });
 
 const fullPageChecks = {
@@ -205,15 +194,16 @@ const fullPageChecks = {
     [
       'Meta-Morphosys:',
       'run your business on Autopilot.',
+      'From Scattered Data to Business Autopilot',
       'What Makes Meta-Morphosys Different',
       'Traditional Business Software',
       'Meta-Morphosys Vision',
       'Understands information across the whole business',
       'Inside Meta-Morphosys',
       'Nucleus', 'ZEN Mode', 'Living Understanding', 'Autopilot',
+      'Live Workspace Gallery',
       'Transformation Architecture & Everyday Clarity',
-      'Early Prophase', 'Prophase', 'Metaphase', 'Anaphase', 'Telophase',
-      'Nucleus & Transformation Stages',
+      'Connect Daily Information', 'Business Intelligence', 'Guided Action', 'Run on Autopilot',
       'Request Demo', 'Back to Home Overview',
     ],
   ],

@@ -21,27 +21,20 @@ test('initial text markup avoids hundreds of animated character elements', () =>
   assert.ok(spanCount < 175, 'Initial render created ' + spanCount + ' text spans');
 });
 
-test('Services and Metamorphosys each have one presentation in the page', () => {
+test('Services renders a single-card carousel and homepage excludes duplicate standalone product body', () => {
   const headings = [...markup.matchAll(/<h[2-4]\b[^>]*>([\s\S]*?)<\/h[2-4]>/g)]
     .map(([, title]) => title.replace(/<[^>]*>/g, '').replaceAll('&amp;', '&').replace(/\s+/g, ' ').trim());
-  assert.equal(headings.filter((title) => title === 'Project Management').length, 1,
-    'Project Management is repeated in the home and service views');
-  assert.equal(headings.filter((title) => title === 'Meta-Morphosys').length, 1,
-    'Meta-Morphosys must have a single product section');
-  for (const title of ['Our Core Services', 'Business Consultation & Assessment', 'IT Services', 'Project Finance']) {
-    assert.equal(headings.filter((heading) => heading === title).length, 1);
-  }
+  assert.equal(headings.filter((heading) => heading === 'Our Core Services').length, 1);
+  assert.equal(headings.filter((heading) => heading === 'Business Consultation & Assessment').length, 1);
+  assert.equal(headings.filter((heading) => heading === 'Meta-Morphosys').length, 0,
+    'Standalone Meta-Morphosys section should be removed from homepage body');
 });
 
-test('the navigation targets the six real sections in reading order', () => {
-  const destinations = ['home', 'services', 'products', 'about', 'careers', 'contact'];
+test('the navigation targets the six direct page destinations in reading order', () => {
+  const destinations = ['/', '/services', '/products/meta-morphosys', '/about', '/careers', '/contact'];
   const nav = markup.match(/<div\b[^>]*\bid="site-nav-links"[^>]*>([\s\S]*?)<\/div>/)?.[1];
   assert.ok(nav, 'Expected a primary nav menu');
-  const linkedIds = [...nav.matchAll(/\bhref="#([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(linkedIds, destinations);
-  const sections = [...markup.matchAll(/<section\b[^>]*\bid="([^"]+)"[^>]*>/g)]
-    .filter((m) => destinations.includes(m[1]));
-  assert.deepEqual(sections.map((m) => m[1]), destinations);
-  for (const [tag] of sections) assert.doesNotMatch(tag, /\b(inert|hidden)(?:[\s=>])/);
+  const linkedPaths = [...nav.matchAll(/\bhref="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(linkedPaths, destinations);
 });
 

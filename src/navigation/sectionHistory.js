@@ -7,17 +7,42 @@ export const sectionLinks = [
   ['contact', 'Contact Us'],
 ];
 
-export const METAMORPHOSYS_PATH = '/metamorphosys';
+export const METAMORPHOSYS_PATH = '/products/meta-morphosys';
 
 export const PAGE_PATHS = {
   home: '/',
   services: '/services',
-  products: '/metamorphosys',
-  metamorphosys: '/metamorphosys',
+  products: '/products/meta-morphosys',
+  metamorphosys: '/products/meta-morphosys',
   about: '/about',
   careers: '/careers',
   contact: '/contact',
+  privacy: '/privacy',
+  terms: '/terms',
 };
+
+export const SERVICE_SLUGS = {
+  consultation: 'business-consultation-assessment',
+  'business-consultation-assessment': 'business-consultation-assessment',
+  'project-management': 'project-management',
+  'project-managment': 'project-management',
+  'it-services': 'it-services',
+  'project-finance': 'project-finance',
+  'legal-compliance': 'legal-compliance',
+};
+
+export function getServicePath(idOrSlug) {
+  const slug = SERVICE_SLUGS[idOrSlug] || idOrSlug;
+  return `/services/${slug}`;
+}
+
+export function getServiceSlugFromPath(pathname) {
+  if (!pathname) return null;
+  const clean = pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  if (!clean.startsWith('services/')) return null;
+  const rawSlug = clean.slice('services/'.length);
+  return SERVICE_SLUGS[rawSlug] || null;
+}
 
 export function sectionIdFromHash(hash) {
   const id = hash.slice(1);
@@ -31,12 +56,18 @@ export function sectionIdFromHash(hash) {
 export function getPageFromPath(pathname) {
   if (!pathname) return 'home';
   const segment = pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  if (!segment) return 'home';
   if (segment === 'services') return 'services';
-  if (segment === 'products' || segment === 'metamorphosys') return 'metamorphosys';
+  if (getServiceSlugFromPath(pathname)) return 'service-detail';
+  if (segment === 'products' || segment === 'metamorphosys' || segment === 'products/meta-morphosys') {
+    return 'metamorphosys';
+  }
   if (segment === 'about' || segment === 'about-us') return 'about';
   if (segment === 'careers') return 'careers';
   if (segment === 'contact' || segment === 'contact-us') return 'contact';
-  return 'home';
+  if (segment === 'privacy' || segment === 'privacy-policy') return 'privacy';
+  if (segment === 'terms' || segment === 'terms-and-conditions') return 'terms';
+  return 'not-found';
 }
 
 export function isMetamorphosysPath(pathname) {

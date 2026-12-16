@@ -8,15 +8,26 @@ import { fileURLToPath } from 'node:url'
 const __dirname = fileURLToPath(new URL('.', import.meta.url))
 
 function seoPagesPlugin() {
-  const sections = ['services', 'products', 'about', 'careers', 'contact', 'metamorphosys']
-  const templateFor = (slug) => (slug === 'metamorphosys' ? 'products' : slug)
+  const sections = ['services', 'products', 'about', 'careers', 'contact', 'metamorphosys', 'privacy', 'terms']
+  const nestedRoutes = [
+    ['products/meta-morphosys', 'metamorphosys'],
+    ['services/business-consultation-assessment', 'services'],
+    ['services/project-management', 'services'],
+    ['services/it-services', 'services'],
+    ['services/project-finance', 'services'],
+    ['services/legal-compliance', 'services'],
+  ]
+  const templateFor = (slug) => slug
 
   return {
     name: 'guardian-seo-aeo-pages',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        const url = req.url.split('?')[0]
-        const matched = sections.find((s) => url === `/${s}` || url === `/${s}/`)
+        const url = req.url.split('?')[0].replace(/\/+$/, '') || '/'
+        const matchedNested = nestedRoutes.find(([route]) => url === `/${route}`)
+        const matched = matchedNested
+          ? matchedNested[1]
+          : sections.find((s) => url === `/${s}`)
         if (matched && req.headers.accept?.includes('text/html')) {
           const filePath = resolve(__dirname, 'pages', `${templateFor(matched)}/index.html`)
           if (fs.existsSync(filePath)) {
@@ -53,6 +64,19 @@ function seoPagesPlugin() {
           assetsBlock
         )
         const targetDir = resolve(distDir, section)
+        fs.mkdirSync(targetDir, { recursive: true })
+        fs.writeFileSync(resolve(targetDir, 'index.html'), outHtml, 'utf-8')
+      }
+
+      for (const [route, templateSlug] of nestedRoutes) {
+        const srcPath = resolve(__dirname, 'pages', `${templateSlug}/index.html`)
+        if (!fs.existsSync(srcPath)) continue
+        const srcHtml = fs.readFileSync(srcPath, 'utf-8')
+        const outHtml = srcHtml.replace(
+          /<script type="module" src="\/src\/main\.jsx"><\/script>/i,
+          assetsBlock
+        )
+        const targetDir = resolve(distDir, route)
         fs.mkdirSync(targetDir, { recursive: true })
         fs.writeFileSync(resolve(targetDir, 'index.html'), outHtml, 'utf-8')
       }

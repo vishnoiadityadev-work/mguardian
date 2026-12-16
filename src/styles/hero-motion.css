@@ -46,8 +46,56 @@
   }
 }
 
+/* --- Break & reform transition between hero slides --- */
+/* Outgoing content breaks apart into fragments and scatters away. */
+.hero-break-out .home-intro>*,
+.hero-break-out .home-hero-media>* {
+  animation: heroShatterOut 460ms cubic-bezier(0.55, 0, 0.85, 0.4) both;
+  animation-delay: calc(var(--break-i, 0) * 45ms);
+}
+
+/* Incoming content forms back together, fragment by fragment. */
+.hero-break-in .home-intro>*,
+.hero-break-in .home-hero-media>* {
+  animation: heroShatterIn 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--form-i, 0) * 75ms);
+}
+
+@keyframes heroShatterOut {
+  to {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translate3d(var(--break-x, 0), var(--break-y, -18px), 0) rotate(var(--break-r, 0deg)) scale(0.94);
+  }
+}
+
+@keyframes heroShatterIn {
+  0% {
+    opacity: 0;
+    filter: blur(7px);
+    transform: translate3d(var(--form-x, 0), var(--form-y, 26px), 0) rotate(var(--form-r, 0deg)) scale(1.05);
+  }
+
+  55% {
+    opacity: 1;
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+/* The outgoing slide stops blocking pointer events while it breaks. */
+.hero-break-out {
+  pointer-events: none;
+}
+
 @media (max-width: 639px),
 (max-width: 1023px) and (orientation: portrait) {
+
   .home-hero-media .home-film,
   .home-hero-media picture img {
     object-position: center;
@@ -64,5 +112,73 @@
   .home-intro .home-lede,
   .home-intro .home-actions {
     animation: none;
+  }
+
+  /* Reduced motion: keep the crossfade, drop the shatter transforms. */
+  .hero-break-out .home-intro>*,
+  .hero-break-out .home-hero-media>* {
+    animation: heroBreakFadeOut 320ms ease both;
+  }
+
+  .hero-break-in .home-intro>*,
+  .hero-break-in .home-hero-media>* {
+    animation: heroBreakFadeIn 380ms ease both;
+  }
+
+  @keyframes heroBreakFadeOut {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes heroBreakFadeIn {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* Break-and-Form transition for Hero slide text blocks & CTAs */
+.hero-bf-word,
+.hero-bf-block {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+  transition:
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 280ms ease,
+    filter 280ms ease;
+  transition-delay: var(--bf-delay, 0ms);
+}
+
+.hero-bf-block {
+  display: block;
+}
+
+.home-motion-track[data-bf-phase='breaking'] .hero-bf-word,
+.home-motion-track[data-bf-phase='breaking'] .hero-bf-block {
+  opacity: 0;
+  transform: translate3d(0, -6px, 0);
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.55, 0.06, 0.68, 0.19);
+}
+
+.home-motion-track[data-bf-phase='forming'] .hero-bf-word,
+.home-motion-track[data-bf-phase='forming'] .hero-bf-block {
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-bf-word,
+  .hero-bf-block {
+    transition: opacity 150ms ease;
+    filter: none !important;
+    transform: none !important;
   }
 }

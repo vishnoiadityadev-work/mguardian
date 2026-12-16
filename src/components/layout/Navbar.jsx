@@ -2,10 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import guardianCrest from '../../assets/guardian-crest.png';
 import guardianBanner from '../../assets/guardian-banner.png';
-import { sectionIdFromHash, sectionIdFromPath, sectionLinks } from '../../navigation/sectionHistory.js';
+import { PAGE_PATHS, sectionIdFromHash, sectionIdFromPath, sectionLinks } from '../../navigation/sectionHistory.js';
 import { getInitialTheme, setTheme } from '../../services/theme.js';
 
-export default function Navbar({ activePage = 'home', onNavigateSection }) {
+export default function Navbar({ activePage = 'home', onNavigateSection, onNavigatePage }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [currentSection, setCurrentSection] = useState('home');
   const [theme, setThemeState] = useState(getInitialTheme);
@@ -96,8 +96,19 @@ export default function Navbar({ activePage = 'home', onNavigateSection }) {
 
   function handleNavClick(sectionId, event) {
     closeMenu();
-    if (activePage !== 'home' && onNavigateSection) {
-      onNavigateSection(sectionId, event);
+    if (sectionId === 'home') {
+      if (activePage !== 'home' && onNavigateSection) {
+        onNavigateSection('home', event);
+      } else if (typeof window !== 'undefined') {
+        event?.preventDefault();
+        window.history.pushState({ page: 'home' }, '', '/');
+        const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      }
+      return;
+    }
+    if (onNavigatePage) {
+      onNavigatePage(sectionId, event);
     }
   }
 
@@ -136,8 +147,13 @@ export default function Navbar({ activePage = 'home', onNavigateSection }) {
   }
 
   const displayedSection =
-    activePage === 'metamorphosys' ? 'products' : activePage === 'home' ? currentSection : activePage;
-  const hashPrefix = activePage === 'home' ? '#' : '/#';
+    activePage === 'metamorphosys'
+      ? 'products'
+      : activePage === 'service-detail'
+        ? 'services'
+        : activePage === 'home'
+          ? currentSection
+          : activePage;
 
   return (
     <header className="site-header" ref={header}>
@@ -166,8 +182,12 @@ export default function Navbar({ activePage = 'home', onNavigateSection }) {
         <div className="site-nav-drawer" data-menu-open={menuOpen}>
           <div id="site-nav-links" data-menu-open={menuOpen} className="site-nav-links">
             {sectionLinks.map(([section, label]) => (
-              <a key={section} href={hashPrefix + section} onClick={(event) => handleNavClick(section, event)}
-                aria-current={displayedSection === section ? 'location' : undefined}>
+              <a
+                key={section}
+                href={PAGE_PATHS[section] || '/'}
+                onClick={(event) => handleNavClick(section, event)}
+                aria-current={displayedSection === section ? 'location' : undefined}
+              >
                 {label}
               </a>
             ))}
@@ -183,8 +203,12 @@ export default function Navbar({ activePage = 'home', onNavigateSection }) {
             >
               {theme === 'light' ? <Moon size={16} aria-hidden="true" /> : <Sun size={16} aria-hidden="true" />}
             </button>
-            <a href={hashPrefix + 'contact'} onClick={(event) => handleNavClick('contact', event)} className="site-nav-cta site-button">
-              Get Started
+            <a
+              href={PAGE_PATHS.metamorphosys}
+              onClick={(event) => handleNavClick('metamorphosys', event)}
+              className="site-nav-cta site-button whitespace-nowrap"
+            >
+              Explore Meta-Morphosys
             </a>
           </div>
         </div>

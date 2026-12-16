@@ -1,10 +1,10 @@
 import React from 'react';
-import { ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import EngagementScopeConfigurator from '../common/EngagementScopeConfigurator';
 import PageBreadcrumb from '../common/PageBreadcrumb';
 import { coreServices, deliveryImpact } from '../../data/services';
 
-export default function ServicesPage({ onBackHome, onNavigatePage }) {
+export default function ServicesPage({ onBackHome, onNavigatePage, onOpenServiceDetail }) {
   return (
     <main className="site-main meta-page-main" tabIndex={-1}>
       <section className="site-section home-inner meta-page-hero" aria-labelledby="services-page-title">
@@ -37,7 +37,7 @@ export default function ServicesPage({ onBackHome, onNavigatePage }) {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {coreServices.map(({ id, icon: Icon, title, detail, detailTitle, capabilities, href }) => (
+          {coreServices.map(({ id, slug, icon: Icon, title, detail, detailTitle, capabilities, path }) => (
             <article key={id} className="meta-cap-card flex flex-col justify-between p-7">
               <div>
                 <div className="flex items-start gap-3.5 mb-4">
@@ -60,16 +60,15 @@ export default function ServicesPage({ onBackHome, onNavigatePage }) {
                 </ul>
               </div>
 
-              {href && (
+              {path && (
                 <div className="pt-4 border-t border-rule">
                   <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={path}
+                    onClick={(event) => onOpenServiceDetail?.(slug, event)}
                     className="inline-flex items-center gap-1.5 text-sm font-bold text-accent hover:underline whitespace-nowrap"
                   >
                     Read Full Practice Details
-                    <ArrowUpRight size={15} aria-hidden="true" />
+                    <ArrowRight size={15} aria-hidden="true" />
                   </a>
                 </div>
               )}

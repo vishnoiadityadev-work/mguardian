@@ -489,10 +489,6 @@ export function VertexClosingCTA() {
       <div className="vertex-closing-inner">
         <h2>Bring structure and velocity to your next program</h2>
         <p>Start with an executive scoping session across Dubai, Pune, or remote teams.</p>
-        <a href="#contact" className="vertex-closing-cta">
-          Request Consultation
-          <ArrowRight size={16} aria-hidden="true" />
-        </a>
       </div>
     </section>
   );

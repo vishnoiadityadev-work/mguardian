@@ -3,8 +3,15 @@
  * Configured via Vite env: VITE_API_BASE_URL, VITE_FORM_SUBMIT_SECRET.
  */
 export async function submitClientCapture(payload) {
-  const apiBase = (import.meta.env.VITE_API_BASE_URL?.trim() ||
+  const rawBase = (import.meta.env.VITE_API_BASE_URL?.trim() ||
     (import.meta.env.DEV ? 'http://localhost:3001/api' : '')).replace(/\/+$/, '');
+  const isRemoteHost =
+    typeof window !== 'undefined' &&
+    !/^(localhost|127\.0\.0\.1|\[::1\])$/i.test(window.location.hostname);
+  const apiBase =
+    import.meta.env.PROD && isRemoteHost && /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(?::\d+)?(\/|$)/i.test(rawBase)
+      ? ''
+      : rawBase;
   const secret = import.meta.env.VITE_FORM_SUBMIT_SECRET?.trim();
 
   if (!apiBase || !secret) {

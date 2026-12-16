@@ -1,21 +1,25 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
-import HeroUI from './components/sections/HeroUI';
+import HeroUI, { WhoWeAreSection } from './components/sections/HeroUI';
 import MorphUI from './components/sections/MorphUI';
 import ServicesUI from './components/sections/ServicesUI';
-import ProductsUI from './components/sections/ProductsUI';
 import CareersUI from './components/sections/CareersUI';
 import ContactUI from './components/sections/ContactUI';
 import ServicesPage from './components/pages/ServicesPage';
+import ServiceDetailPage from './components/pages/ServiceDetailPage';
 import MetamorphosysPage from './components/pages/MetamorphosysPage';
 import AboutPage from './components/pages/AboutPage';
 import CareersPage from './components/pages/CareersPage';
 import ContactPage from './components/pages/ContactPage';
+import PrivacyPage from './components/pages/PrivacyPage';
+import TermsPage from './components/pages/TermsPage';
+import NotFoundPage from './components/pages/NotFoundPage';
+import CookieConsent from './components/common/CookieConsent';
 import { VertexClosingCTA, VertexSpacerBand } from './components/common/VertexArchitecture';
 import { useBlueprintScroll } from './motion/useBlueprintScroll';
 import { useScrollReveal } from './motion/useScrollReveal';
-import { PAGE_PATHS, getPageFromPath } from './navigation/sectionHistory';
+import { PAGE_PATHS, getPageFromPath, getServicePath, getServiceSlugFromPath } from './navigation/sectionHistory';
 import './styles/reference-design.css';
 import './styles/mobile.css';
 import './styles/blueprint-flow.css';
@@ -28,9 +32,17 @@ function resolveInitialPage(initialPage) {
   return 'home';
 }
 
+function resolveInitialServiceSlug(initialPage) {
+  if (typeof window !== 'undefined') {
+    return getServiceSlugFromPath(window.location.pathname);
+  }
+  return initialPage === 'service-detail' ? 'business-consultation-assessment' : null;
+}
+
 export default function App({ initialPage }) {
   const main = useRef(null);
   const [activePage, setActivePage] = useState(() => resolveInitialPage(initialPage));
+  const [activeServiceSlug, setActiveServiceSlug] = useState(() => resolveInitialServiceSlug(initialPage));
 
   useBlueprintScroll(main, activePage);
   useScrollReveal(activePage);
@@ -38,9 +50,23 @@ export default function App({ initialPage }) {
   useEffect(() => {
     function handlePopState() {
       setActivePage(getPageFromPath(window.location.pathname));
+      setActiveServiceSlug(getServiceSlugFromPath(window.location.pathname));
     }
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const navigateToServiceDetail = useCallback((slug, event) => {
+    event?.preventDefault();
+    const targetPath = getServicePath(slug);
+    if (typeof window !== 'undefined') {
+      if (window.location.pathname !== targetPath) {
+        window.history.pushState({ page: 'service-detail', slug }, '', targetPath);
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    setActiveServiceSlug(slug);
+    setActivePage('service-detail');
   }, []);
 
   const navigateToPage = useCallback((pageKey, event) => {
@@ -79,7 +105,23 @@ export default function App({ initialPage }) {
   function renderPage() {
     switch (activePage) {
       case 'services':
-        return <ServicesPage onBackHome={navigateToHomeSection} onNavigatePage={navigateToPage} />;
+        return (
+          <ServicesPage
+            onBackHome={navigateToHomeSection}
+            onNavigatePage={navigateToPage}
+            onOpenServiceDetail={navigateToServiceDetail}
+          />
+        );
+      case 'service-detail':
+        return (
+          <ServiceDetailPage
+            serviceSlug={activeServiceSlug}
+            onBackHome={navigateToHomeSection}
+            onNavigatePage={navigateToPage}
+            onOpenServiceDetail={navigateToServiceDetail}
+          />
+        );
+      case 'products':
       case 'metamorphosys':
         return (
           <MetamorphosysPage
@@ -93,18 +135,27 @@ export default function App({ initialPage }) {
         return <CareersPage onBackHome={navigateToHomeSection} onNavigatePage={navigateToPage} />;
       case 'contact':
         return <ContactPage onBackHome={navigateToHomeSection} />;
+      case 'privacy':
+        return <PrivacyPage onBackHome={navigateToHomeSection} onNavigatePage={navigateToPage} />;
+      case 'terms':
+        return <TermsPage onBackHome={navigateToHomeSection} onNavigatePage={navigateToPage} />;
+      case 'not-found':
+        return <NotFoundPage onBackHome={navigateToHomeSection} onNavigatePage={navigateToPage} />;
       default:
         return (
           <main className="site-main" ref={main}>
-            <HeroUI />
+            <HeroUI onNavigatePage={navigateToPage} />
             <VertexSpacerBand />
-            <ServicesUI onOpenServices={(e) => navigateToPage('services', e)} />
+            <ServicesUI
+              onOpenServices={(e) => navigateToPage('services', e)}
+              onOpenServiceDetail={navigateToServiceDetail}
+            />
             <VertexSpacerBand />
-            <ProductsUI onOpenMetamorphosys={(e) => navigateToPage('metamorphosys', e)} />
+            <MorphUI onOpenAbout={(e) => navigateToPage('about', e)} onNavigatePage={navigateToPage} />
             <VertexSpacerBand />
-            <MorphUI onOpenAbout={(e) => navigateToPage('about', e)} />
+            <CareersUI onOpenCareers={(e) => navigateToPage('careers', e)} onNavigatePage={navigateToPage} />
             <VertexSpacerBand />
-            <CareersUI onOpenCareers={(e) => navigateToPage('careers', e)} />
+            <WhoWeAreSection />
             <VertexSpacerBand />
             <ContactUI onOpenContact={(e) => navigateToPage('contact', e)} />
             <VertexSpacerBand />
@@ -116,9 +167,13 @@ export default function App({ initialPage }) {
 
   return (
     <div className="site-shell">
-      <Navbar activePage={activePage} onNavigateSection={navigateToHomeSection} />
+      <Navbar
+        activePage={activePage}
+        onNavigateSection={navigateToHomeSection}
+        onNavigatePage={navigateToPage}
+      />
 
-      <div key={activePage} className="page-transition-stage">
+      <div key={activePage} className="page-transition-stage relative z-[2]">
         {renderPage()}
       </div>
 
@@ -127,6 +182,7 @@ export default function App({ initialPage }) {
         onNavigateSection={activePage !== 'home' ? navigateToHomeSection : undefined}
         onNavigatePage={navigateToPage}
       />
+      <CookieConsent activePage={activePage} onNavigatePage={navigateToPage} />
     </div>
   );
 }
