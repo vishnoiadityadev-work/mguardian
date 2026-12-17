@@ -1,18 +1,24 @@
 /**
  * Posts multipart client capture data to the Metamorphosys API.
- * Configured via Vite env: VITE_API_BASE_URL, VITE_FORM_SUBMIT_SECRET.
+ * Docker deployments load API_BASE_URL and VITE_FORM_SUBMIT_SECRET at runtime.
  */
+let runtimeConfigPromise;
+
+function loadRuntimeConfig() {
+  if (!runtimeConfigPromise) {
+    runtimeConfigPromise = fetch('/runtime-config.json', { cache: 'no-store' })
+      .then((response) => response.ok ? response.json() : {})
+      .catch(() => ({}));
+  }
+  return runtimeConfigPromise;
+}
+
 export async function submitClientCapture(payload) {
-  const rawBase = (import.meta.env.VITE_API_BASE_URL?.trim() ||
+  const runtimeConfig = await loadRuntimeConfig();
+  const rawBase = (runtimeConfig.API_BASE_URL?.trim() || import.meta.env.VITE_API_BASE_URL?.trim() ||
     (import.meta.env.DEV ? 'http://localhost:3001/api' : '')).replace(/\/+$/, '');
-  const isRemoteHost =
-    typeof window !== 'undefined' &&
-    !/^(localhost|127\.0\.0\.1|\[::1\])$/i.test(window.location.hostname);
-  const apiBase =
-    import.meta.env.PROD && isRemoteHost && /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(?::\d+)?(\/|$)/i.test(rawBase)
-      ? ''
-      : rawBase;
-  const secret = import.meta.env.VITE_FORM_SUBMIT_SECRET?.trim();
+  const apiBase = rawBase;
+  const secret = runtimeConfig.VITE_FORM_SUBMIT_SECRET?.trim() || import.meta.env.VITE_FORM_SUBMIT_SECRET?.trim();
 
   if (!apiBase || !secret) {
     throw new Error('The demo form is not configured. Please contact our team to request a demo.');
