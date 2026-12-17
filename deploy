@@ -1,0 +1,26 @@
+#!/usr/bin/env sh
+set -eu
+
+deploy_host=${DEPLOY_HOST:-metamorphosys}
+project_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+
+rsync -az \
+  --exclude '.git/' \
+  --include '.env.example' \
+  --exclude '.env' \
+  --exclude '.env.*' \
+  --exclude 'node_modules/' \
+  --exclude 'dist/' \
+  --exclude 'target/' \
+  --exclude '__pycache__/' \
+  --exclude '.pytest_cache/' \
+  "$project_dir/" "$deploy_host:~/mguardian/"
+
+ssh "$deploy_host" '
+  cd ~/mguardian || exit 1
+  if [ ! -f .env ]; then
+    echo "Missing ~/mguardian/.env; configure it on the server before deploying." >&2
+    exit 1
+  fi
+  docker compose -f docker-compose.yml up --build -d
+'
